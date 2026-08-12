@@ -1,0 +1,1035 @@
+state,district,season,avg_rainfall_mm
+Andhra Pradesh,Anakapalli,Annual,1835
+Andhra Pradesh,Anakapalli,Kharif,747
+Andhra Pradesh,Anakapalli,Rabi,767
+Andhra Pradesh,Anantapur,Annual,900
+Andhra Pradesh,Anantapur,Kharif,649
+Andhra Pradesh,Anantapur,Rabi,635
+Andhra Pradesh,Bapatla,Annual,1305
+Andhra Pradesh,Bapatla,Kharif,765
+Andhra Pradesh,Bapatla,Rabi,723
+Andhra Pradesh,Chittoor,Annual,1240
+Andhra Pradesh,Chittoor,Kharif,752
+Andhra Pradesh,Chittoor,Rabi,654
+Andhra Pradesh,East Godavari,Annual,1745
+Andhra Pradesh,East Godavari,Kharif,727
+Andhra Pradesh,East Godavari,Rabi,759
+Andhra Pradesh,Eluru,Annual,1650
+Andhra Pradesh,Eluru,Kharif,732
+Andhra Pradesh,Eluru,Rabi,665
+Andhra Pradesh,Guntur,Annual,1270
+Andhra Pradesh,Guntur,Kharif,735
+Andhra Pradesh,Guntur,Rabi,700
+Andhra Pradesh,Guntur,Zaid,725
+Andhra Pradesh,Kadapa,Annual,1060
+Andhra Pradesh,Kadapa,Kharif,702
+Andhra Pradesh,Kadapa,Rabi,708
+Andhra Pradesh,Kakinada,Annual,1810
+Andhra Pradesh,Kakinada,Kharif,813
+Andhra Pradesh,Kakinada,Rabi,660
+Andhra Pradesh,Krishna,Annual,1240
+Andhra Pradesh,Kurnool,Annual,955
+Andhra Pradesh,Kurnool,Kharif,707
+Andhra Pradesh,Kurnool,Rabi,692
+Andhra Pradesh,Nandyal,Annual,1010
+Andhra Pradesh,Nandyal,Kharif,685
+Andhra Pradesh,Nandyal,Rabi,668
+Andhra Pradesh,Nandyal,Zaid,660
+Andhra Pradesh,Nellore,Annual,1310
+Andhra Pradesh,Nellore,Kharif,714
+Andhra Pradesh,Nellore,Rabi,790
+Andhra Pradesh,Ongole,Annual,1130
+Andhra Pradesh,Ongole,Rabi,770
+Andhra Pradesh,Palnadu,Annual,1180
+Andhra Pradesh,Palnadu,Kharif,751
+Andhra Pradesh,Palnadu,Rabi,675
+Andhra Pradesh,Prakasam,Annual,1165
+Andhra Pradesh,Prakasam,Kharif,773
+Andhra Pradesh,Prakasam,Rabi,697
+Andhra Pradesh,SPSR Nellore,Kharif,737
+Andhra Pradesh,SPSR Nellore,Rabi,650
+Andhra Pradesh,SPSR Nellore,Zaid,660
+Andhra Pradesh,Srikakulam,Annual,1730
+Andhra Pradesh,Srikakulam,Kharif,828
+Andhra Pradesh,Srikakulam,Rabi,677
+Andhra Pradesh,Srikakulam,Zaid,665
+Andhra Pradesh,Tirupati,Annual,1345
+Andhra Pradesh,Tirupati,Kharif,700
+Andhra Pradesh,Tirupati,Rabi,723
+Andhra Pradesh,Visakhapatnam,Annual,1820
+Andhra Pradesh,Visakhapatnam,Kharif,738
+Andhra Pradesh,Visakhapatnam,Rabi,876
+Andhra Pradesh,Vizianagaram,Annual,1710
+Andhra Pradesh,Vizianagaram,Kharif,732
+Andhra Pradesh,Vizianagaram,Rabi,767
+Andhra Pradesh,West Godavari,Annual,1675
+Andhra Pradesh,West Godavari,Kharif,762
+Andhra Pradesh,West Godavari,Rabi,705
+Assam,Barpeta,Kharif,2380
+Assam,Barpeta,Rabi,980
+Assam,Biswanath,Kharif,2420
+Assam,Biswanath,Rabi,1000
+Assam,Bongaigaon,Kharif,2170
+Assam,Bongaigaon,Rabi,980
+Assam,Cachar,Kharif,2280
+Assam,Cachar,Rabi,950
+Assam,Chirang,Kharif,2380
+Assam,Chirang,Rabi,980
+Assam,Dhubri,Kharif,2430
+Assam,Dhubri,Rabi,1000
+Assam,Dibrugarh,Kharif,2215
+Assam,Dibrugarh,Rabi,1000
+Assam,Goalpara,Kharif,2390
+Assam,Goalpara,Rabi,980
+Assam,Golaghat,Kharif,2340
+Assam,Golaghat,Rabi,980
+Assam,Hailakandi,Kharif,2420
+Assam,Hailakandi,Rabi,1000
+Assam,Jorhat,Kharif,2190
+Assam,Jorhat,Rabi,1000
+Assam,Kamrup,Kharif,2135
+Assam,Kamrup,Rabi,1000
+Assam,Karimganj,Kharif,2320
+Assam,Karimganj,Rabi,980
+Assam,Kokrajhar,Kharif,2340
+Assam,Kokrajhar,Rabi,950
+Assam,Lakhimpur,Kharif,2178
+Assam,Lakhimpur,Rabi,980
+Assam,Morigaon,Kharif,2115
+Assam,Morigaon,Rabi,950
+Assam,Nagaon,Kharif,2165
+Assam,Nagaon,Rabi,980
+Assam,Sivasagar,Kharif,2440
+Assam,Sivasagar,Rabi,1000
+Assam,Sonitpur,Kharif,2105
+Assam,Sonitpur,Rabi,960
+Assam,Tinsukia,Kharif,2230
+Assam,Tinsukia,Rabi,1000
+Bihar,Araria,Annual,1160
+Bihar,Araria,Autumn,1770
+Bihar,Araria,Kharif,1345
+Bihar,Araria,Rabi,836
+Bihar,Arwal,Kharif,2050
+Bihar,Aurangabad,Annual,830
+Bihar,Aurangabad,Kharif,1410
+Bihar,Aurangabad,Rabi,718
+Bihar,Aurangabad,Spring,1430
+Bihar,Begusarai,Annual,930
+Bihar,Begusarai,Kharif,1273
+Bihar,Begusarai,Rabi,732
+Bihar,Begusarai,Spring,1450
+Bihar,Bhagalpur,Annual,980
+Bihar,Bhagalpur,Kharif,1362
+Bihar,Bhagalpur,Rabi,714
+Bihar,Bhagalpur,Spring,1460
+Bihar,Buxar,Annual,860
+Bihar,Buxar,Autumn,1450
+Bihar,Buxar,Kharif,1980
+Bihar,Buxar,Rabi,684
+Bihar,Buxar,Zaid,610
+Bihar,Darbhanga,Annual,1010
+Bihar,Darbhanga,Autumn,1650
+Bihar,Darbhanga,Kharif,1300
+Bihar,Darbhanga,Rabi,733
+Bihar,East Champaran,Rabi,405
+Bihar,Gaya,Annual,850
+Bihar,Gaya,Autumn,1590
+Bihar,Gaya,Kharif,1090
+Bihar,Gaya,Rabi,659
+Bihar,Gaya,Zaid,600
+Bihar,Jamui,Rabi,395
+Bihar,Katihar,Annual,1130
+Bihar,Katihar,Kharif,1208
+Bihar,Katihar,Rabi,834
+Bihar,Katihar,Spring,1710
+Bihar,Khagaria,Kharif,1680
+Bihar,Kishanganj,Annual,1240
+Bihar,Kishanganj,Kharif,1492
+Bihar,Kishanganj,Rabi,884
+Bihar,Kishanganj,Spring,1780
+Bihar,Madhepura,Rabi,455
+Bihar,Madhubani,Annual,1010
+Bihar,Madhubani,Autumn,1640
+Bihar,Madhubani,Kharif,1495
+Bihar,Madhubani,Rabi,798
+Bihar,Madhubani,Zaid,700
+Bihar,Munger,Kharif,965
+Bihar,Muzaffarpur,Annual,1010
+Bihar,Muzaffarpur,Kharif,1362
+Bihar,Muzaffarpur,Rabi,741
+Bihar,Muzaffarpur,Spring,1470
+Bihar,Nalanda,Annual,900
+Bihar,Nalanda,Autumn,1510
+Bihar,Nalanda,Kharif,1425
+Bihar,Nalanda,Rabi,707
+Bihar,Nawada,Kharif,955
+Bihar,Patna,Annual,910
+Bihar,Patna,Kharif,1328
+Bihar,Patna,Rabi,717
+Bihar,Patna,Spring,1530
+Bihar,Purnia,Annual,1180
+Bihar,Purnia,Kharif,1567
+Bihar,Purnia,Rabi,773
+Bihar,Purnia,Spring,1760
+Bihar,Purnia,Zaid,700
+Bihar,Rohtas,Annual,850
+Bihar,Rohtas,Kharif,1370
+Bihar,Rohtas,Rabi,688
+Bihar,Rohtas,Spring,1410
+Bihar,Saharsa,Annual,1090
+Bihar,Saharsa,Kharif,1435
+Bihar,Saharsa,Rabi,812
+Bihar,Saharsa,Spring,1650
+Bihar,Samastipur,Annual,1000
+Bihar,Samastipur,Autumn,1600
+Bihar,Samastipur,Kharif,1292
+Bihar,Samastipur,Rabi,790
+Bihar,Sheohar,Kharif,990
+Bihar,Sitamarhi,Kharif,980
+Bihar,Siwan,Annual,890
+Bihar,Siwan,Autumn,1520
+Bihar,Siwan,Kharif,1350
+Bihar,Siwan,Rabi,718
+Bihar,Supaul,Annual,1140
+Bihar,Supaul,Autumn,1730
+Bihar,Supaul,Kharif,1545
+Bihar,Supaul,Rabi,805
+Bihar,Vaishali,Annual,950
+Bihar,Vaishali,Kharif,2010
+Bihar,Vaishali,Rabi,742
+Bihar,Vaishali,Spring,1460
+Bihar,Vaishali,Zaid,620
+Chhattisgarh,Bastar,Kharif,1700
+Chhattisgarh,Bilaspur,Kharif,1490
+Chhattisgarh,Durg,Kharif,1480
+Chhattisgarh,Janjgir-Champa,Kharif,1510
+Chhattisgarh,Korba,Kharif,1620
+Chhattisgarh,Mahasamund,Kharif,1550
+Chhattisgarh,Raigarh,Kharif,1570
+Chhattisgarh,Raipur,Kharif,1550
+Chhattisgarh,Rajnandgaon,Kharif,1500
+Gujarat,Ahmedabad,Kharif,689
+Gujarat,Ahmedabad,Rabi,670
+Gujarat,Anand,Annual,1220
+Gujarat,Anand,Kharif,697
+Gujarat,Anand,Rabi,700
+Gujarat,Aravalli,Annual,1340
+Gujarat,Aravalli,Kharif,700
+Gujarat,Aravalli,Rabi,720
+Gujarat,Banaskantha,Annual,1090
+Gujarat,Banaskantha,Kharif,644
+Gujarat,Banaskantha,Rabi,663
+Gujarat,Bharuch,Annual,1310
+Gujarat,Bharuch,Kharif,683
+Gujarat,Bharuch,Rabi,687
+Gujarat,Bhavnagar,Annual,1210
+Gujarat,Bhavnagar,Kharif,687
+Gujarat,Bhavnagar,Rabi,725
+Gujarat,Dahod,Kharif,693
+Gujarat,Dahod,Rabi,720
+Gujarat,Gandhinagar,Annual,1230
+Gujarat,Gandhinagar,Kharif,701
+Gujarat,Gandhinagar,Rabi,700
+Gujarat,Jamnagar,Annual,1080
+Gujarat,Jamnagar,Kharif,649
+Gujarat,Jamnagar,Rabi,680
+Gujarat,Junagadh,Annual,1180
+Gujarat,Junagadh,Kharif,696
+Gujarat,Junagadh,Rabi,662
+Gujarat,Kheda,Annual,1290
+Gujarat,Kheda,Kharif,691
+Gujarat,Kheda,Rabi,705
+Gujarat,Kutch,Kharif,260
+Gujarat,Mehsana,Annual,1190
+Gujarat,Mehsana,Kharif,684
+Gujarat,Mehsana,Rabi,655
+Gujarat,Morbi,Annual,1110
+Gujarat,Morbi,Kharif,667
+Gujarat,Morbi,Rabi,715
+Gujarat,Navsari,Annual,1700
+Gujarat,Patan,Annual,1110
+Gujarat,Patan,Kharif,675
+Gujarat,Patan,Rabi,687
+Gujarat,Porbandar,Annual,1120
+Gujarat,Porbandar,Kharif,688
+Gujarat,Porbandar,Rabi,648
+Gujarat,Rajkot,Annual,1120
+Gujarat,Rajkot,Kharif,656
+Gujarat,Rajkot,Rabi,705
+Gujarat,Sabarkantha,Annual,1290
+Gujarat,Sabarkantha,Kharif,705
+Gujarat,Sabarkantha,Rabi,695
+Gujarat,Surat,Annual,1500
+Gujarat,Surat,Kharif,727
+Gujarat,Surat,Rabi,690
+Gujarat,Surendranagar,Kharif,667
+Gujarat,Surendranagar,Rabi,700
+Gujarat,Tapi,Annual,1580
+Gujarat,Vadodara,Annual,1400
+Gujarat,Valsad,Annual,1650
+Gujarat,Valsad,Kharif,720
+Gujarat,Valsad,Rabi,708
+Haryana,Ambala,Kharif,705
+Haryana,Ambala,Rabi,579
+Haryana,Bhiwani,Kharif,545
+Haryana,Bhiwani,Rabi,449
+Haryana,Charkhi Dadri,Kharif,665
+Haryana,Charkhi Dadri,Rabi,469
+Haryana,Faridabad,Kharif,540
+Haryana,Faridabad,Rabi,470
+Haryana,Fatehabad,Kharif,585
+Haryana,Fatehabad,Rabi,432
+Haryana,Gurugram,Kharif,595
+Haryana,Gurugram,Rabi,471
+Haryana,Hisar,Kharif,600
+Haryana,Hisar,Rabi,505
+Haryana,Jind,Kharif,650
+Haryana,Jind,Rabi,580
+Haryana,Kaithal,Kharif,695
+Haryana,Kaithal,Rabi,553
+Haryana,Karnal,Kharif,800
+Haryana,Karnal,Rabi,533
+Haryana,Kurukshetra,Kharif,675
+Haryana,Kurukshetra,Rabi,508
+Haryana,Mahendragarh,Kharif,565
+Haryana,Mahendragarh,Rabi,441
+Haryana,Nuh,Kharif,570
+Haryana,Nuh,Rabi,456
+Haryana,Palwal,Kharif,600
+Haryana,Palwal,Rabi,546
+Haryana,Panchkula,Kharif,675
+Haryana,Panchkula,Rabi,519
+Haryana,Panipat,Kharif,630
+Haryana,Panipat,Rabi,530
+Haryana,Rewari,Kharif,580
+Haryana,Rewari,Rabi,442
+Haryana,Rohtak,Kharif,615
+Haryana,Rohtak,Rabi,543
+Haryana,Sirsa,Kharif,520
+Haryana,Sirsa,Rabi,496
+Haryana,Sonipat,Kharif,675
+Haryana,Sonipat,Rabi,554
+Haryana,Yamunanagar,Kharif,645
+Haryana,Yamunanagar,Rabi,520
+Jharkhand,Bokaro,Rabi,600
+Jharkhand,Chatra,Rabi,600
+Jharkhand,Deoghar,Rabi,560
+Jharkhand,Dhanbad,Rabi,650
+Jharkhand,Dumka,Rabi,650
+Jharkhand,East Singhbhum,Rabi,640
+Jharkhand,Garhwa,Rabi,610
+Jharkhand,Giridih,Rabi,570
+Jharkhand,Godda,Rabi,580
+Jharkhand,Hazaribagh,Rabi,530
+Jharkhand,Jamtara,Rabi,580
+Jharkhand,Khunti,Rabi,560
+Jharkhand,Latehar,Rabi,540
+Jharkhand,Lohardaga,Rabi,620
+Jharkhand,Palamu,Rabi,550
+Jharkhand,Ramgarh,Rabi,600
+Jharkhand,Ranchi,Rabi,570
+Jharkhand,Sahibganj,Rabi,560
+Jharkhand,Simdega,Rabi,540
+Jharkhand,West Singhbhum,Rabi,580
+Karnataka,Bagalkot,Annual,915
+Karnataka,Bagalkot,Kharif,720
+Karnataka,Bagalkot,Rabi,660
+Karnataka,Bagalkot,Spring,1490
+Karnataka,Ballari,Annual,910
+Karnataka,Ballari,Kharif,691
+Karnataka,Ballari,Rabi,708
+Karnataka,Belagavi,Annual,1070
+Karnataka,Belagavi,Autumn,1720
+Karnataka,Belagavi,Kharif,782
+Karnataka,Belagavi,Rabi,720
+Karnataka,Belagavi,Spring,1700
+Karnataka,Chamarajanagar,Kharif,960
+Karnataka,Chikkamagaluru,Kharif,950
+Karnataka,Chitradurga,Annual,965
+Karnataka,Chitradurga,Autumn,1480
+Karnataka,Chitradurga,Kharif,747
+Karnataka,Chitradurga,Rabi,674
+Karnataka,Chitradurga,Zaid,620
+Karnataka,Dakshina Kannada,Kharif,1180
+Karnataka,Davanagere,Annual,880
+Karnataka,Davanagere,Autumn,1580
+Karnataka,Davanagere,Kharif,767
+Karnataka,Davanagere,Rabi,660
+Karnataka,Davanagere,Zaid,700
+Karnataka,Dharwad,Annual,1145
+Karnataka,Dharwad,Autumn,1510
+Karnataka,Dharwad,Kharif,809
+Karnataka,Dharwad,Rabi,700
+Karnataka,Gadag,Annual,990
+Karnataka,Gadag,Kharif,772
+Karnataka,Gadag,Rabi,652
+Karnataka,Hassan,Annual,1445
+Karnataka,Hassan,Autumn,1780
+Karnataka,Hassan,Kharif,807
+Karnataka,Hassan,Rabi,810
+Karnataka,Hassan,Spring,1760
+Karnataka,Haveri,Annual,1100
+Karnataka,Haveri,Kharif,770
+Karnataka,Haveri,Rabi,720
+Karnataka,Kalaburagi,Annual,925
+Karnataka,Kalaburagi,Kharif,663
+Karnataka,Kalaburagi,Rabi,707
+Karnataka,Kodagu,Annual,2250
+Karnataka,Kodagu,Kharif,1082
+Karnataka,Kodagu,Rabi,852
+Karnataka,Kodagu,Spring,1800
+Karnataka,Kolar,Annual,1100
+Karnataka,Kolar,Autumn,1540
+Karnataka,Kolar,Kharif,780
+Karnataka,Kolar,Rabi,630
+Karnataka,Koppal,Annual,945
+Karnataka,Koppal,Kharif,745
+Karnataka,Koppal,Rabi,652
+Karnataka,Koppal,Spring,1430
+Karnataka,Mandya,Annual,1255
+Karnataka,Mandya,Kharif,799
+Karnataka,Mandya,Rabi,730
+Karnataka,Mandya,Spring,1595
+Karnataka,Mysuru,Annual,1185
+Karnataka,Mysuru,Autumn,1700
+Karnataka,Mysuru,Kharif,789
+Karnataka,Mysuru,Rabi,704
+Karnataka,Mysuru,Spring,1510
+Karnataka,Raichur,Annual,990
+Karnataka,Raichur,Autumn,1360
+Karnataka,Raichur,Kharif,669
+Karnataka,Raichur,Rabi,668
+Karnataka,Raichur,Zaid,620
+Karnataka,Ramanagara,Kharif,920
+Karnataka,Shivamogga,Annual,1670
+Karnataka,Shivamogga,Kharif,904
+Karnataka,Shivamogga,Rabi,788
+Karnataka,Shivamogga,Spring,1800
+Karnataka,Shivamogga,Zaid,750
+Karnataka,Tumakuru,Annual,1115
+Karnataka,Tumakuru,Kharif,773
+Karnataka,Tumakuru,Rabi,750
+Karnataka,Tumakuru,Spring,1450
+Karnataka,Udupi,Annual,2150
+Karnataka,Udupi,Autumn,1800
+Karnataka,Udupi,Kharif,886
+Karnataka,Udupi,Rabi,967
+Karnataka,Vijayapura,Annual,885
+Karnataka,Vijayapura,Kharif,739
+Karnataka,Vijayapura,Rabi,652
+Karnataka,Vijayapura,Spring,1400
+Karnataka,Yadgir,Annual,890
+Karnataka,Yadgir,Kharif,696
+Karnataka,Yadgir,Rabi,645
+Madhya Pradesh,Barwani,Kharif,870
+Madhya Pradesh,Betul,Kharif,806
+Madhya Pradesh,Betul,Rabi,556
+Madhya Pradesh,Bhopal,Kharif,807
+Madhya Pradesh,Bhopal,Rabi,560
+Madhya Pradesh,Bhopal,Zaid,670
+Madhya Pradesh,Chhatarpur,Kharif,855
+Madhya Pradesh,Chhindwara,Kharif,837
+Madhya Pradesh,Chhindwara,Rabi,571
+Madhya Pradesh,Chhindwara,Zaid,670
+Madhya Pradesh,Dewas,Kharif,746
+Madhya Pradesh,Dewas,Rabi,553
+Madhya Pradesh,Dhar,Kharif,785
+Madhya Pradesh,Dhar,Rabi,450
+Madhya Pradesh,Guna,Kharif,782
+Madhya Pradesh,Gwalior,Kharif,748
+Madhya Pradesh,Gwalior,Rabi,573
+Madhya Pradesh,Hoshangabad,Kharif,750
+Madhya Pradesh,Hoshangabad,Rabi,517
+Madhya Pradesh,Indore,Kharif,939
+Madhya Pradesh,Indore,Rabi,569
+Madhya Pradesh,Jabalpur,Kharif,870
+Madhya Pradesh,Jabalpur,Rabi,515
+Madhya Pradesh,Khandwa,Kharif,785
+Madhya Pradesh,Khargone,Kharif,762
+Madhya Pradesh,Khargone,Rabi,556
+Madhya Pradesh,Mandsaur,Kharif,752
+Madhya Pradesh,Mandsaur,Rabi,557
+Madhya Pradesh,Mandsaur,Zaid,670
+Madhya Pradesh,Morena,Kharif,845
+Madhya Pradesh,Narsinghpur,Kharif,758
+Madhya Pradesh,Narsinghpur,Rabi,591
+Madhya Pradesh,Neemuch,Kharif,747
+Madhya Pradesh,Neemuch,Rabi,548
+Madhya Pradesh,Rajgarh,Kharif,751
+Madhya Pradesh,Rajgarh,Rabi,584
+Madhya Pradesh,Ratlam,Kharif,790
+Madhya Pradesh,Ratlam,Rabi,554
+Madhya Pradesh,Rewa,Kharif,782
+Madhya Pradesh,Rewa,Rabi,529
+Madhya Pradesh,Sagar,Kharif,778
+Madhya Pradesh,Sagar,Rabi,543
+Madhya Pradesh,Satna,Kharif,772
+Madhya Pradesh,Satna,Rabi,559
+Madhya Pradesh,Sehore,Kharif,776
+Madhya Pradesh,Sehore,Rabi,586
+Madhya Pradesh,Shajapur,Kharif,780
+Madhya Pradesh,Shajapur,Rabi,571
+Madhya Pradesh,Ujjain,Kharif,773
+Madhya Pradesh,Ujjain,Rabi,534
+Madhya Pradesh,Vidisha,Kharif,746
+Madhya Pradesh,Vidisha,Rabi,544
+Madhya Pradesh,Vidisha,Zaid,680
+Maharashtra,Ahmednagar,Annual,1180
+Maharashtra,Ahmednagar,Autumn,1420
+Maharashtra,Ahmednagar,Kharif,722
+Maharashtra,Ahmednagar,Rabi,727
+Maharashtra,Ahmednagar,Zaid,600
+Maharashtra,Akola,Kharif,770
+Maharashtra,Akola,Rabi,640
+Maharashtra,Akola,Zaid,655
+Maharashtra,Amravati,Annual,1180
+Maharashtra,Amravati,Kharif,779
+Maharashtra,Amravati,Rabi,660
+Maharashtra,Amravati,Zaid,637
+Maharashtra,Aurangabad,Kharif,860
+Maharashtra,Beed,Annual,1130
+Maharashtra,Beed,Kharif,738
+Maharashtra,Beed,Rabi,647
+Maharashtra,Beed,Spring,1450
+Maharashtra,Beed,Zaid,715
+Maharashtra,Buldhana,Annual,1230
+Maharashtra,Buldhana,Kharif,746
+Maharashtra,Buldhana,Rabi,670
+Maharashtra,Buldhana,Zaid,570
+Maharashtra,Chandrapur,Annual,1270
+Maharashtra,Chandrapur,Kharif,721
+Maharashtra,Chandrapur,Spring,1430
+Maharashtra,Dhule,Annual,1080
+Maharashtra,Dhule,Kharif,727
+Maharashtra,Dhule,Rabi,632
+Maharashtra,Gondia,Kharif,665
+Maharashtra,Hingoli,Annual,1280
+Maharashtra,Hingoli,Kharif,732
+Maharashtra,Hingoli,Rabi,680
+Maharashtra,Jalgaon,Annual,1280
+Maharashtra,Jalgaon,Autumn,1420
+Maharashtra,Jalgaon,Kharif,730
+Maharashtra,Jalgaon,Rabi,634
+Maharashtra,Kolhapur,Annual,1700
+Maharashtra,Kolhapur,Autumn,1740
+Maharashtra,Kolhapur,Kharif,884
+Maharashtra,Kolhapur,Rabi,770
+Maharashtra,Kolhapur,Zaid,705
+Maharashtra,Latur,Annual,1140
+Maharashtra,Latur,Autumn,1390
+Maharashtra,Latur,Kharif,732
+Maharashtra,Latur,Rabi,660
+Maharashtra,Latur,Zaid,560
+Maharashtra,Nagpur,Annual,1210
+Maharashtra,Nagpur,Kharif,745
+Maharashtra,Nagpur,Rabi,717
+Maharashtra,Nanded,Autumn,1460
+Maharashtra,Nanded,Kharif,721
+Maharashtra,Nanded,Rabi,668
+Maharashtra,Nashik,Annual,1350
+Maharashtra,Nashik,Kharif,793
+Maharashtra,Nashik,Rabi,672
+Maharashtra,Nashik,Spring,1510
+Maharashtra,Nashik,Zaid,610
+Maharashtra,Osmanabad,Annual,1150
+Maharashtra,Osmanabad,Kharif,770
+Maharashtra,Osmanabad,Rabi,590
+Maharashtra,Osmanabad,Spring,1400
+Maharashtra,Parbhani,Annual,1240
+Maharashtra,Parbhani,Kharif,748
+Maharashtra,Parbhani,Rabi,658
+Maharashtra,Parbhani,Zaid,590
+Maharashtra,Pune,Annual,1260
+Maharashtra,Pune,Autumn,1550
+Maharashtra,Pune,Kharif,800
+Maharashtra,Pune,Rabi,640
+Maharashtra,Pune,Spring,1460
+Maharashtra,Sangli,Annual,1370
+Maharashtra,Sangli,Kharif,794
+Maharashtra,Sangli,Rabi,615
+Maharashtra,Sangli,Spring,1475
+Maharashtra,Satara,Annual,1410
+Maharashtra,Satara,Autumn,1720
+Maharashtra,Satara,Kharif,860
+Maharashtra,Satara,Rabi,580
+Maharashtra,Satara,Spring,1750
+Maharashtra,Solapur,Annual,1120
+Maharashtra,Solapur,Kharif,753
+Maharashtra,Solapur,Rabi,600
+Maharashtra,Solapur,Spring,1320
+Maharashtra,Solapur,Zaid,540
+Maharashtra,Wardha,Annual,1230
+Maharashtra,Wardha,Autumn,1510
+Maharashtra,Wardha,Kharif,772
+Maharashtra,Wardha,Rabi,588
+Maharashtra,Wardha,Zaid,590
+Maharashtra,Washim,Kharif,545
+Maharashtra,Yavatmal,Annual,1190
+Maharashtra,Yavatmal,Kharif,743
+Maharashtra,Yavatmal,Rabi,705
+Maharashtra,Yavatmal,Spring,1450
+Meghalaya,East Garo Hills,Kharif,2490
+Meghalaya,East Jaintia Hills,Kharif,2490
+Meghalaya,East Khasi Hills,Kharif,2480
+Meghalaya,North Garo Hills,Kharif,2475
+Meghalaya,Ri Bhoi,Kharif,2410
+Meghalaya,South Garo Hills,Kharif,2460
+Meghalaya,South West Garo Hills,Kharif,2490
+Meghalaya,South West Khasi Hills,Kharif,2445
+Meghalaya,West Garo Hills,Kharif,2460
+Meghalaya,West Jaintia Hills,Kharif,2495
+Meghalaya,West Khasi Hills,Kharif,2460
+Odisha,Angul,Kharif,1313
+Odisha,Angul,Rabi,850
+Odisha,Angul,Zaid,650
+Odisha,Balangir,Kharif,1120
+Odisha,Balasore,Kharif,1520
+Odisha,Balasore,Rabi,910
+Odisha,Balasore,Zaid,710
+Odisha,Bargarh,Kharif,1410
+Odisha,Bargarh,Rabi,820
+Odisha,Bhadrak,Kharif,1513
+Odisha,Bhadrak,Rabi,860
+Odisha,Bolangir,Kharif,1420
+Odisha,Bolangir,Rabi,790
+Odisha,Boudh,Kharif,1030
+Odisha,Cuttack,Kharif,1274
+Odisha,Cuttack,Rabi,850
+Odisha,Deogarh,Kharif,1040
+Odisha,Dhenkanal,Kharif,1317
+Odisha,Dhenkanal,Rabi,875
+Odisha,Gajapati,Kharif,1100
+Odisha,Ganjam,Kharif,1460
+Odisha,Ganjam,Rabi,850
+Odisha,Jagatsinghpur,Kharif,1385
+Odisha,Jagatsinghpur,Rabi,890
+Odisha,Jajpur,Kharif,1293
+Odisha,Jajpur,Rabi,890
+Odisha,Jharsuguda,Kharif,980
+Odisha,Kalahandi,Kharif,1580
+Odisha,Kalahandi,Rabi,860
+Odisha,Kalahandi,Zaid,650
+Odisha,Kandhamal,Kharif,1110
+Odisha,Kendrapara,Kharif,1810
+Odisha,Kendrapara,Rabi,895
+Odisha,Kendrapara,Zaid,710
+Odisha,Keonjhar,Kharif,1327
+Odisha,Keonjhar,Rabi,860
+Odisha,Keonjhar,Zaid,690
+Odisha,Khordha,Kharif,1395
+Odisha,Khordha,Rabi,870
+Odisha,Koraput,Kharif,1420
+Odisha,Koraput,Rabi,980
+Odisha,Malkangiri,Kharif,1040
+Odisha,Mayurbhanj,Kharif,1293
+Odisha,Mayurbhanj,Rabi,820
+Odisha,Nabarangpur,Kharif,1070
+Odisha,Nayagarh,Kharif,1835
+Odisha,Nayagarh,Rabi,890
+Odisha,Nayagarh,Zaid,700
+Odisha,Nuapada,Kharif,1265
+Odisha,Puri,Kharif,1420
+Odisha,Puri,Rabi,890
+Odisha,Rayagada,Kharif,1160
+Odisha,Sambalpur,Kharif,1517
+Odisha,Sambalpur,Rabi,820
+Odisha,Sambalpur,Zaid,700
+Odisha,Sundargarh,Kharif,1208
+Odisha,Sundargarh,Rabi,850
+Punjab,Amritsar,Kharif,1045
+Punjab,Amritsar,Rabi,563
+Punjab,Barnala,Kharif,850
+Punjab,Barnala,Rabi,548
+Punjab,Bathinda,Kharif,760
+Punjab,Bathinda,Rabi,499
+Punjab,Faridkot,Kharif,1060
+Punjab,Faridkot,Rabi,561
+Punjab,Fazilka,Kharif,800
+Punjab,Fazilka,Rabi,550
+Punjab,Firozpur,Kharif,1000
+Punjab,Firozpur,Rabi,584
+Punjab,Gurdaspur,Kharif,840
+Punjab,Gurdaspur,Rabi,566
+Punjab,Hoshiarpur,Kharif,900
+Punjab,Hoshiarpur,Rabi,571
+Punjab,Kapurthala,Kharif,840
+Punjab,Kapurthala,Rabi,544
+Punjab,Ludhiana,Kharif,1090
+Punjab,Ludhiana,Rabi,551
+Punjab,Malerkotla,Kharif,790
+Punjab,Malerkotla,Rabi,547
+Punjab,Mansa,Kharif,790
+Punjab,Mansa,Rabi,571
+Punjab,Moga,Kharif,1005
+Punjab,Moga,Rabi,563
+Punjab,Muktsar,Kharif,760
+Punjab,Muktsar,Rabi,549
+Punjab,Nawanshahr,Rabi,398
+Punjab,Pathankot,Kharif,930
+Punjab,Pathankot,Rabi,637
+Punjab,Patiala,Kharif,1015
+Punjab,Patiala,Rabi,580
+Punjab,Rupnagar,Kharif,1015
+Punjab,Rupnagar,Rabi,556
+Punjab,SAS Nagar,Kharif,810
+Punjab,SAS Nagar,Rabi,596
+Punjab,Sangrur,Kharif,1050
+Punjab,Sangrur,Rabi,566
+Punjab,Tarn Taran,Kharif,1025
+Punjab,Tarn Taran,Rabi,556
+Rajasthan,Ajmer,Kharif,670
+Rajasthan,Ajmer,Rabi,495
+Rajasthan,Ajmer,Zaid,610
+Rajasthan,Alwar,Kharif,758
+Rajasthan,Alwar,Rabi,484
+Rajasthan,Baran,Kharif,747
+Rajasthan,Baran,Rabi,480
+Rajasthan,Barmer,Kharif,418
+Rajasthan,Barmer,Rabi,280
+Rajasthan,Bharatpur,Kharif,720
+Rajasthan,Bharatpur,Rabi,492
+Rajasthan,Bikaner,Kharif,510
+Rajasthan,Bikaner,Rabi,406
+Rajasthan,Bikaner,Zaid,540
+Rajasthan,Bundi,Kharif,704
+Rajasthan,Bundi,Rabi,548
+Rajasthan,Chittorgarh,Kharif,750
+Rajasthan,Chittorgarh,Rabi,450
+Rajasthan,Churu,Kharif,544
+Rajasthan,Churu,Rabi,500
+Rajasthan,Dausa,Kharif,686
+Rajasthan,Dausa,Rabi,538
+Rajasthan,Hanumangarh,Kharif,664
+Rajasthan,Hanumangarh,Rabi,450
+Rajasthan,Jaipur,Kharif,677
+Rajasthan,Jaipur,Rabi,460
+Rajasthan,Jaisalmer,Kharif,385
+Rajasthan,Jhalawar,Kharif,689
+Rajasthan,Jhalawar,Rabi,545
+Rajasthan,Jodhpur,Kharif,578
+Rajasthan,Jodhpur,Rabi,475
+Rajasthan,Karauli,Kharif,703
+Rajasthan,Karauli,Rabi,539
+Rajasthan,Kota,Kharif,687
+Rajasthan,Kota,Rabi,508
+Rajasthan,Nagaur,Kharif,654
+Rajasthan,Nagaur,Rabi,492
+Rajasthan,Pali,Kharif,723
+Rajasthan,Pali,Rabi,486
+Rajasthan,Sawai Madhopur,Kharif,703
+Rajasthan,Sawai Madhopur,Rabi,495
+Rajasthan,Sikar,Kharif,663
+Rajasthan,Sikar,Rabi,498
+Rajasthan,Sikar,Zaid,630
+Rajasthan,Tonk,Kharif,690
+Rajasthan,Tonk,Rabi,473
+Rajasthan,Tonk,Zaid,650
+Rajasthan,Udaipur,Kharif,750
+Rajasthan,Udaipur,Rabi,444
+Tamil Nadu,Coimbatore,Annual,1450
+Tamil Nadu,Coimbatore,Autumn,1495
+Tamil Nadu,Coimbatore,Kharif,780
+Tamil Nadu,Coimbatore,Rabi,710
+Tamil Nadu,Coimbatore,Zaid,650
+Tamil Nadu,Cuddalore,Annual,1620
+Tamil Nadu,Cuddalore,Kharif,790
+Tamil Nadu,Cuddalore,Rabi,775
+Tamil Nadu,Cuddalore,Spring,1490
+Tamil Nadu,Dharmapuri,Annual,1330
+Tamil Nadu,Dharmapuri,Kharif,742
+Tamil Nadu,Dharmapuri,Rabi,730
+Tamil Nadu,Dindigul,Annual,1510
+Tamil Nadu,Dindigul,Autumn,1530
+Tamil Nadu,Dindigul,Kharif,833
+Tamil Nadu,Dindigul,Rabi,650
+Tamil Nadu,Dindigul,Zaid,645
+Tamil Nadu,Erode,Annual,1380
+Tamil Nadu,Erode,Kharif,820
+Tamil Nadu,Erode,Rabi,697
+Tamil Nadu,Erode,Spring,1430
+Tamil Nadu,Karur,Annual,1320
+Tamil Nadu,Karur,Autumn,1450
+Tamil Nadu,Karur,Kharif,794
+Tamil Nadu,Karur,Rabi,750
+Tamil Nadu,Krishnagiri,Annual,1390
+Tamil Nadu,Krishnagiri,Kharif,796
+Tamil Nadu,Krishnagiri,Rabi,745
+Tamil Nadu,Madurai,Annual,1450
+Tamil Nadu,Madurai,Kharif,760
+Tamil Nadu,Madurai,Rabi,745
+Tamil Nadu,Madurai,Spring,1430
+Tamil Nadu,Namakkal,Annual,1360
+Tamil Nadu,Namakkal,Kharif,790
+Tamil Nadu,Namakkal,Rabi,730
+Tamil Nadu,Namakkal,Spring,1400
+Tamil Nadu,Ramanathapuram,Annual,1160
+Tamil Nadu,Ramanathapuram,Autumn,1350
+Tamil Nadu,Ramanathapuram,Kharif,720
+Tamil Nadu,Ramanathapuram,Rabi,630
+Tamil Nadu,Ramanathapuram,Zaid,640
+Tamil Nadu,Salem,Annual,1400
+Tamil Nadu,Salem,Kharif,752
+Tamil Nadu,Salem,Rabi,720
+Tamil Nadu,Salem,Spring,1425
+Tamil Nadu,Sivaganga,Annual,1220
+Tamil Nadu,Sivaganga,Kharif,806
+Tamil Nadu,Sivaganga,Rabi,730
+Tamil Nadu,Thanjavur,Annual,1560
+Tamil Nadu,Thanjavur,Autumn,1615
+Tamil Nadu,Thanjavur,Kharif,800
+Tamil Nadu,Thanjavur,Rabi,765
+Tamil Nadu,Theni,Annual,1490
+Tamil Nadu,Theni,Kharif,758
+Tamil Nadu,Theni,Rabi,750
+Tamil Nadu,Thoothukudi,Annual,1180
+Tamil Nadu,Thoothukudi,Autumn,1380
+Tamil Nadu,Thoothukudi,Kharif,742
+Tamil Nadu,Thoothukudi,Rabi,745
+Tamil Nadu,Tiruchirappalli,Annual,1420
+Tamil Nadu,Tiruchirappalli,Kharif,767
+Tamil Nadu,Tiruchirappalli,Rabi,740
+Tamil Nadu,Tiruchirappalli,Spring,1475
+Tamil Nadu,Tirunelveli,Annual,1560
+Tamil Nadu,Tirunelveli,Autumn,1480
+Tamil Nadu,Tirunelveli,Kharif,754
+Tamil Nadu,Tirunelveli,Rabi,755
+Tamil Nadu,Tiruppur,Annual,1310
+Tamil Nadu,Tiruppur,Kharif,742
+Tamil Nadu,Tiruppur,Rabi,720
+Tamil Nadu,Vellore,Annual,1360
+Tamil Nadu,Vellore,Autumn,1520
+Tamil Nadu,Vellore,Kharif,813
+Tamil Nadu,Vellore,Rabi,630
+Tamil Nadu,Vellore,Zaid,655
+Tamil Nadu,Virudhunagar,Annual,1180
+Tamil Nadu,Virudhunagar,Kharif,753
+Tamil Nadu,Virudhunagar,Rabi,700
+Tamil Nadu,Virudhunagar,Spring,1430
+Telangana,Adilabad,Annual,1040
+Telangana,Adilabad,Kharif,758
+Telangana,Adilabad,Rabi,800
+Telangana,Bhadradri Kothagudem,Annual,1520
+Telangana,Bhadradri Kothagudem,Kharif,782
+Telangana,Bhadradri Kothagudem,Rabi,760
+Telangana,Jagtial,Annual,940
+Telangana,Jagtial,Kharif,750
+Telangana,Jagtial,Rabi,740
+Telangana,Kamareddy,Annual,960
+Telangana,Kamareddy,Kharif,706
+Telangana,Kamareddy,Rabi,690
+Telangana,Karimnagar,Annual,890
+Telangana,Karimnagar,Kharif,750
+Telangana,Karimnagar,Rabi,720
+Telangana,Khammam,Annual,980
+Telangana,Khammam,Kharif,740
+Telangana,Khammam,Rabi,740
+Telangana,Mahabubnagar,Annual,810
+Telangana,Mahabubnagar,Kharif,662
+Telangana,Mahabubnagar,Rabi,700
+Telangana,Mancherial,Annual,980
+Telangana,Mancherial,Kharif,748
+Telangana,Mancherial,Rabi,740
+Telangana,Medak,Annual,920
+Telangana,Medak,Kharif,732
+Telangana,Medak,Rabi,755
+Telangana,Medchal,Annual,910
+Telangana,Medchal,Kharif,738
+Telangana,Medchal,Rabi,720
+Telangana,Nalgonda,Annual,850
+Telangana,Nalgonda,Kharif,680
+Telangana,Nalgonda,Rabi,730
+Telangana,Narayanpet,Annual,780
+Telangana,Narayanpet,Kharif,708
+Telangana,Narayanpet,Rabi,710
+Telangana,Nizamabad,Annual,950
+Telangana,Nizamabad,Kharif,722
+Telangana,Nizamabad,Rabi,750
+Telangana,Peddapalli,Annual,950
+Telangana,Peddapalli,Kharif,720
+Telangana,Peddapalli,Rabi,700
+Telangana,Rangareddy,Annual,880
+Telangana,Rangareddy,Kharif,715
+Telangana,Rangareddy,Rabi,735
+Telangana,Sangareddy,Annual,880
+Telangana,Sangareddy,Kharif,754
+Telangana,Sangareddy,Rabi,720
+Telangana,Siddipet,Annual,900
+Telangana,Siddipet,Kharif,758
+Telangana,Siddipet,Rabi,720
+Telangana,Suryapet,Annual,890
+Telangana,Suryapet,Kharif,735
+Telangana,Suryapet,Rabi,750
+Telangana,Vikarabad,Annual,1020
+Telangana,Vikarabad,Kharif,785
+Telangana,Vikarabad,Rabi,765
+Telangana,Warangal,Annual,930
+Telangana,Warangal,Kharif,758
+Telangana,Warangal,Rabi,740
+Uttar Pradesh,Agra,Annual,860
+Uttar Pradesh,Agra,Autumn,1500
+Uttar Pradesh,Agra,Kharif,648
+Uttar Pradesh,Agra,Rabi,608
+Uttar Pradesh,Aligarh,Kharif,520
+Uttar Pradesh,Aligarh,Rabi,430
+Uttar Pradesh,Ayodhya,Annual,930
+Uttar Pradesh,Ayodhya,Kharif,958
+Uttar Pradesh,Ayodhya,Rabi,610
+Uttar Pradesh,Ayodhya,Spring,1460
+Uttar Pradesh,Azamgarh,Kharif,1460
+Uttar Pradesh,Bahraich,Annual,1030
+Uttar Pradesh,Bahraich,Kharif,1001
+Uttar Pradesh,Bahraich,Rabi,698
+Uttar Pradesh,Bahraich,Spring,1700
+Uttar Pradesh,Bahraich,Zaid,650
+Uttar Pradesh,Ballia,Kharif,1470
+Uttar Pradesh,Ballia,Rabi,455
+Uttar Pradesh,Bareilly,Annual,980
+Uttar Pradesh,Bareilly,Kharif,862
+Uttar Pradesh,Bareilly,Rabi,623
+Uttar Pradesh,Bareilly,Spring,1480
+Uttar Pradesh,Basti,Annual,1070
+Uttar Pradesh,Basti,Kharif,962
+Uttar Pradesh,Basti,Rabi,713
+Uttar Pradesh,Basti,Spring,1600
+Uttar Pradesh,Basti,Zaid,660
+Uttar Pradesh,Deoria,Annual,1120
+Uttar Pradesh,Deoria,Autumn,1680
+Uttar Pradesh,Deoria,Kharif,783
+Uttar Pradesh,Deoria,Rabi,656
+Uttar Pradesh,Deoria,Zaid,620
+Uttar Pradesh,Etawah,Annual,810
+Uttar Pradesh,Etawah,Autumn,1500
+Uttar Pradesh,Etawah,Kharif,605
+Uttar Pradesh,Etawah,Rabi,592
+Uttar Pradesh,Etawah,Zaid,635
+Uttar Pradesh,Faizabad,Annual,910
+Uttar Pradesh,Faizabad,Autumn,1480
+Uttar Pradesh,Faizabad,Kharif,802
+Uttar Pradesh,Faizabad,Rabi,628
+Uttar Pradesh,Farrukhabad,Rabi,562
+Uttar Pradesh,Fatehpur,Kharif,540
+Uttar Pradesh,Firozabad,Kharif,390
+Uttar Pradesh,Ghaziabad,Kharif,550
+Uttar Pradesh,Gorakhpur,Annual,1080
+Uttar Pradesh,Gorakhpur,Autumn,1610
+Uttar Pradesh,Gorakhpur,Kharif,957
+Uttar Pradesh,Gorakhpur,Rabi,657
+Uttar Pradesh,Hardoi,Annual,900
+Uttar Pradesh,Hardoi,Kharif,886
+Uttar Pradesh,Hardoi,Rabi,652
+Uttar Pradesh,Hardoi,Spring,1450
+Uttar Pradesh,Jaunpur,Rabi,570
+Uttar Pradesh,Jhansi,Kharif,400
+Uttar Pradesh,Jhansi,Rabi,465
+Uttar Pradesh,Kanpur Nagar,Autumn,1520
+Uttar Pradesh,Kanpur Nagar,Kharif,724
+Uttar Pradesh,Kanpur Nagar,Rabi,610
+Uttar Pradesh,Kanpur Nagar,Zaid,610
+Uttar Pradesh,Lucknow,Annual,880
+Uttar Pradesh,Lucknow,Kharif,958
+Uttar Pradesh,Lucknow,Rabi,616
+Uttar Pradesh,Lucknow,Spring,1450
+Uttar Pradesh,Mainpuri,Kharif,540
+Uttar Pradesh,Malihabad,Annual,910
+Uttar Pradesh,Mathura,Annual,820
+Uttar Pradesh,Mathura,Kharif,684
+Uttar Pradesh,Mathura,Rabi,575
+Uttar Pradesh,Mathura,Spring,1460
+Uttar Pradesh,Mathura,Zaid,610
+Uttar Pradesh,Mau,Kharif,840
+Uttar Pradesh,Meerut,Annual,860
+Uttar Pradesh,Meerut,Autumn,1540
+Uttar Pradesh,Meerut,Kharif,870
+Uttar Pradesh,Meerut,Rabi,586
+Uttar Pradesh,Meerut,Zaid,630
+Uttar Pradesh,Mirzapur,Kharif,820
+Uttar Pradesh,Moradabad,Rabi,400
+Uttar Pradesh,Prayagraj,Annual,890
+Uttar Pradesh,Prayagraj,Kharif,826
+Uttar Pradesh,Prayagraj,Rabi,648
+Uttar Pradesh,Prayagraj,Spring,1380
+Uttar Pradesh,Prayagraj,Zaid,650
+Uttar Pradesh,Raebareli,Annual,880
+Uttar Pradesh,Raebareli,Autumn,1520
+Uttar Pradesh,Raebareli,Kharif,721
+Uttar Pradesh,Raebareli,Rabi,664
+Uttar Pradesh,Raebareli,Zaid,620
+Uttar Pradesh,Saharanpur,Annual,950
+Uttar Pradesh,Saharanpur,Autumn,1540
+Uttar Pradesh,Saharanpur,Kharif,688
+Uttar Pradesh,Saharanpur,Rabi,625
+Uttar Pradesh,Sitapur,Annual,970
+Uttar Pradesh,Sitapur,Autumn,1540
+Uttar Pradesh,Sitapur,Kharif,798
+Uttar Pradesh,Sitapur,Rabi,647
+Uttar Pradesh,Sultanpur,Kharif,845
+Uttar Pradesh,Unnao,Annual,860
+Uttar Pradesh,Unnao,Kharif,700
+Uttar Pradesh,Unnao,Rabi,620
+Uttar Pradesh,Unnao,Spring,1450
+Uttar Pradesh,Varanasi,Annual,980
+Uttar Pradesh,Varanasi,Kharif,1000
+Uttar Pradesh,Varanasi,Rabi,654
+Uttar Pradesh,Varanasi,Spring,1480
+Uttar Pradesh,Varanasi,Zaid,590
+Uttarakhand,Almora,Kharif,1155
+Uttarakhand,Bageshwar,Kharif,1180
+Uttarakhand,Chamoli,Kharif,1190
+Uttarakhand,Champawat,Kharif,1150
+Uttarakhand,Dehradun,Kharif,1100
+Uttarakhand,Haridwar,Kharif,1030
+Uttarakhand,Nainital,Kharif,1170
+Uttarakhand,Pauri Garhwal,Kharif,1090
+Uttarakhand,Pithoragarh,Kharif,1190
+Uttarakhand,Rudraprayag,Kharif,1140
+Uttarakhand,Tehri Garhwal,Kharif,1160
+Uttarakhand,Udham Singh Nagar,Kharif,1060
+Uttarakhand,Uttarkashi,Kharif,1200
+West Bengal,Alipur,Kharif,805
+West Bengal,Alipur,Rabi,830
+West Bengal,Alipurduar,Kharif,1337
+West Bengal,Alipurduar,Rabi,908
+West Bengal,Alipurduar,Zaid,710
+West Bengal,Bankura,Kharif,1173
+West Bengal,Bankura,Rabi,765
+West Bengal,Bankura,Zaid,690
+West Bengal,Bardhaman,Kharif,1540
+West Bengal,Bardhaman,Rabi,798
+West Bengal,Bardhaman,Zaid,690
+West Bengal,Birbhum,Kharif,1183
+West Bengal,Birbhum,Rabi,812
+West Bengal,Cooch Behar,Kharif,1168
+West Bengal,Cooch Behar,Rabi,865
+West Bengal,Darjeeling,Kharif,1580
+West Bengal,Darjeeling,Rabi,925
+West Bengal,Darjeeling,Zaid,1000
+West Bengal,East Midnapore,Kharif,1850
+West Bengal,Hooghly,Kharif,1428
+West Bengal,Hooghly,Rabi,796
+West Bengal,Howrah,Kharif,1385
+West Bengal,Howrah,Rabi,816
+West Bengal,Jalpaiguri,Kharif,1418
+West Bengal,Jalpaiguri,Rabi,920
+West Bengal,Kalimpong,Kharif,1400
+West Bengal,Kalimpong,Rabi,900
+West Bengal,Malda,Kharif,1282
+West Bengal,Malda,Rabi,802
+West Bengal,Midnapore,Kharif,1220
+West Bengal,Midnapore,Rabi,808
+West Bengal,Midnapore,Zaid,700
+West Bengal,Murshidabad,Kharif,1380
+West Bengal,Murshidabad,Rabi,834
+West Bengal,Nadia,Kharif,1266
+West Bengal,Nadia,Rabi,848
+West Bengal,North 24 Parganas,Kharif,1368
+West Bengal,North 24 Parganas,Rabi,842
+West Bengal,Paschim Bardhaman,Kharif,1360
+West Bengal,Paschim Bardhaman,Rabi,805
+West Bengal,Paschim Bardhaman,Zaid,700
+West Bengal,Purba Bardhaman,Kharif,1200
+West Bengal,Purba Bardhaman,Rabi,818
+West Bengal,Purulia,Kharif,1245
+West Bengal,Purulia,Rabi,738
+West Bengal,South 24 Parganas,Kharif,1160
+West Bengal,South 24 Parganas,Rabi,832
+West Bengal,West Midnapore,Kharif,1870

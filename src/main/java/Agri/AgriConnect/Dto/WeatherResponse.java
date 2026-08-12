@@ -12,6 +12,7 @@ public class WeatherResponse {
     private double windSpeed;
     private int humidity;
     private int pressure;
+    private double rainfall;
 
     private List<HourlyForecast> hourlyForecast;
     private List<DailyForecast> fiveDayForecast;

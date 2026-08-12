@@ -110,6 +110,19 @@ public class WeatherService {
             response.setWindSpeed(currentJson.path("wind").path("speed").asDouble());
             response.setDescription(weatherNode.path("description").asText());
 
+            // -------- Rainfall --------
+            JsonNode rainNode = currentJson.path("rain");
+
+            double rainfall = 0.0;
+
+            if (rainNode.has("1h")) {
+                rainfall = rainNode.path("1h").asDouble();
+            } else if (rainNode.has("3h")) {
+                rainfall = rainNode.path("3h").asDouble();
+            }
+
+            response.setRainfall(rainfall);
+
             // -------- FORECAST DATA --------
             JsonNode forecastList = forecastJson.path("list");
 

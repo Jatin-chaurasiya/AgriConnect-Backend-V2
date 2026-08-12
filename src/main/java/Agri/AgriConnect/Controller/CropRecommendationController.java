@@ -1,6 +1,9 @@
 package Agri.AgriConnect.Controller;
 
+import Agri.AgriConnect.Dto.CropRecommendationRequest;
+import Agri.AgriConnect.Dto.CropRecommendationResponse;
 import Agri.AgriConnect.Dto.CropRequestDTO;
+import Agri.AgriConnect.Service.CropRecommendationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +15,8 @@ public class CropRecommendationController {
 
     @Autowired
     private RestTemplate restTemplate;
+    @Autowired
+    private CropRecommendationService cropRecommendationService;
 
     @PostMapping("/predict")
     public ResponseEntity<?> predictCrop(
@@ -45,5 +50,13 @@ public class CropRecommendationController {
             return ResponseEntity.status(500)
                     .body(e.getMessage());
         }
+    }
+    @PostMapping("/recommend")
+    public ResponseEntity<CropRecommendationResponse> recommendCrop(
+            @RequestBody CropRecommendationRequest request) {
+
+        return ResponseEntity.ok(
+                cropRecommendationService.recommendCrop(request)
+        );
     }
 }
