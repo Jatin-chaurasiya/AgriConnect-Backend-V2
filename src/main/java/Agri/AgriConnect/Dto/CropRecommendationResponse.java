@@ -9,6 +9,4 @@ public class CropRecommendationResponse {
 
     private String predicted_crop;
     private List<Recommendation> recommendations;
-
-    // Getters & Setters
 }

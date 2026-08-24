@@ -47,6 +47,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/crop/**").permitAll()
                         .requestMatchers("/crop-planner/**").permitAll()
                         .requestMatchers("/test/send-email").permitAll()
+                        .requestMatchers("/api/gemini/**").permitAll()
 
                         // Farmer APIs
                         .requestMatchers("/farmer/**").hasRole("FARMER")
