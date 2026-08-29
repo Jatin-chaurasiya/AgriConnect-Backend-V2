@@ -3,6 +3,7 @@ package Agri.AgriConnect.Service;
 
 import Agri.AgriConnect.Dto.ProfileDto;
 import Agri.AgriConnect.Entity.tbl_profiles;
+import Agri.AgriConnect.Enum.Role;
 import Agri.AgriConnect.Implementation.ProfileServiceImpl;
 import Agri.AgriConnect.Repository.ProfileRepository;
 import org.junit.jupiter.api.Assertions;
@@ -28,7 +29,7 @@ class ProfileServiceTest {
         entity.setUsername("Jatin");
         entity.setEmail("jatin@gmail.com");
         entity.setLanguage("English");
-        entity.setRole("Farmer");
+        entity.setRole(Role.FARMER);
         entity.setProfileImageUrl("image.png");
 
         Mockito.when(profileRepository.findByEmail("jatin@gmail.com")).thenReturn(Optional.of(entity));
@@ -38,7 +39,7 @@ class ProfileServiceTest {
         Assertions.assertEquals("Jatin", dto.getUsername());
         Assertions.assertEquals("jatin@gmail.com", dto.getEmail());
         Assertions.assertEquals("English", dto.getLanguage());
-        Assertions.assertEquals("Farmer", dto.getRole());
+        Assertions.assertEquals(Role.FARMER, dto.getRole());
         Assertions.assertEquals("image.png", dto.getProfileImageUrl());
 
         Mockito.verify(profileRepository)
