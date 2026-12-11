@@ -23,7 +23,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import Agri.AgriConnect.Repository.ProviderDetailsRepository;
 import Agri.AgriConnect.Entity.tbl_provider_details;
 import java.util.List;
 

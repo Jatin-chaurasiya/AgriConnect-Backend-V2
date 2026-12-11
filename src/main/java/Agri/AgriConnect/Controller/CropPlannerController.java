@@ -1,7 +1,9 @@
 package Agri.AgriConnect.Controller;
 
 import Agri.AgriConnect.Dto.CropPlannerRequest;
+import Agri.AgriConnect.Dto.CropPlannerResponse;
 import Agri.AgriConnect.Service.CropPlannerService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,12 +18,10 @@ public class CropPlannerController {
     }
 
     @PostMapping("/generate")
-    public ResponseEntity<String> generatePlanner(
-            @RequestBody CropPlannerRequest request) {
+    public ResponseEntity<CropPlannerResponse> generatePlanner(
+            @Valid @RequestBody CropPlannerRequest request) {
 
-        String response =
-                cropPlannerService.generatePlanner(request);
-
+        CropPlannerResponse response = cropPlannerService.generatePlanner(request);
         return ResponseEntity.ok(response);
     }
 }

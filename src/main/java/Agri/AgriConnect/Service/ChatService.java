@@ -3,7 +3,9 @@ package Agri.AgriConnect.Service;
 import Agri.AgriConnect.Dto.ChatRequestDTO;
 import Agri.AgriConnect.Dto.ChatResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -49,9 +51,9 @@ public class ChatService {
                         "6. Crop disease detection and prevention. " +
                         "7. Fertilizers, pesticides, and irrigation techniques. " +
                         "If a user asks anything outside agriculture, politely reply: " +
-                        "'I am AgriConnect Assistant. I can only help with farming and agriculture related questions.' " +
-                        "Always respond in simple language. If user writes in Hindi, reply in Hindi."
-        );
+                        "'I am AgriConnect Assistant. I can only help with farming and agriculture related questions.' "
+                        +
+                        "Always respond in simple language. If user writes in Hindi, reply in Hindi.");
         messages.add(systemMsg);
 
         Map<String, String> userMsg = new HashMap<>();
@@ -67,11 +69,18 @@ public class ChatService {
 
         HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, headers);
 
-        ResponseEntity<Map> response = restTemplate.postForEntity(apiUrl, entity, Map.class);
+        ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
+                apiUrl,
+                HttpMethod.POST,
+                entity,
+                new ParameterizedTypeReference<Map<String, Object>>() {
+                });
 
-        List<Map> choices = (List<Map>) response.getBody().get("choices");
-        Map message = (Map) choices.get(0).get("message");
-        String aiReply = (String) message.get("content");
+        Map<String, Object> responseBody = response.getBody();
+        List<?> choices = responseBody != null ? (List<?>) responseBody.get("choices") : null;
+        Map<?, ?> firstChoice = choices != null && !choices.isEmpty() ? (Map<?, ?>) choices.get(0) : null;
+        Map<?, ?> message = firstChoice != null ? (Map<?, ?>) firstChoice.get("message") : null;
+        String aiReply = message != null ? (String) message.get("content") : null;
 
         return new ChatResponseDTO(aiReply);
     }

@@ -4,8 +4,6 @@ import Agri.AgriConnect.Dto.ServiceRequestDto;
 import Agri.AgriConnect.Dto.ServiceResponseDto;
 import org.springframework.data.domain.Page;
 
-import java.util.List;
-
 public interface ServiceService {
 
     ServiceResponseDto addService(ServiceRequestDto request);

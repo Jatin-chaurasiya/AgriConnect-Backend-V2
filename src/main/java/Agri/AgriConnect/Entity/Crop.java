@@ -52,24 +52,31 @@ public class Crop {
 
     // ================= Relationships =================
 
+    @Builder.Default
     @OneToMany(mappedBy = "crop", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Seed> seeds = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "crop", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Fertilizer> fertilizers = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "crop", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Irrigation> irrigations = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "crop", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Disease> diseases = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "crop", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CalendarActivity> calendarActivities = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "crop", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Yield> yields = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "crop", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Cost> costs = new ArrayList<>();
 

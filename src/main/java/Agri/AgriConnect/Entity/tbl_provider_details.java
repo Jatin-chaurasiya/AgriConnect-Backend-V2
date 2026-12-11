@@ -33,6 +33,7 @@ public class tbl_provider_details {
     @Column(nullable = false)
     private String address;
 
+    @Builder.Default
     @Column(nullable = false)
     private Boolean verified = false;
 

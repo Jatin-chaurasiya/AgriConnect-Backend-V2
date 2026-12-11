@@ -44,8 +44,10 @@ public class ServiceEntity {
     @Column(name = "image_url")
     private String imageUrl;
 
+    @Builder.Default
     private Boolean availability = true;
 
+    @Builder.Default
     private Boolean status = true;
 
     @Column(name = "created_at", updatable = false)

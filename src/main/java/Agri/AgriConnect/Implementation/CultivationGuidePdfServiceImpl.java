@@ -365,6 +365,7 @@ public class CultivationGuidePdfServiceImpl implements CultivationGuidePdfServic
 
     }
 
+    @SuppressWarnings("unused")
     private String money(Double amount){
 
         if(amount==null){
@@ -373,7 +374,7 @@ public class CultivationGuidePdfServiceImpl implements CultivationGuidePdfServic
 
         NumberFormat format =
                 NumberFormat.getCurrencyInstance(
-                        new Locale("en","IN"));
+                        Locale.of("en","IN"));
 
         return format.format(amount);
 

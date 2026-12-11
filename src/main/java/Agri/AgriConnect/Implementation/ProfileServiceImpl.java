@@ -13,23 +13,25 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ProfileServiceImpl implements ProfileService{
+public class ProfileServiceImpl implements ProfileService {
 
     @Autowired
     private ProfileRepository profileRepository;
     @Autowired
     private ProviderDetailsRepository providerDetailsRepository;
+    @SuppressWarnings("unused")
     @Autowired
     private EmailService emailService;
 
     @Override
-    public ProfileDto getProfileByEmail(String email){
+    public ProfileDto getProfileByEmail(String email) {
         tbl_profiles profileEntity = profileRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
         return maptoDto(profileEntity);
     }
-    public ProfileDto updateProfile(String email,ProfileDto profileDto){
-        tbl_profiles entity =  profileRepository.findByEmail(email)
+
+    public ProfileDto updateProfile(String email, ProfileDto profileDto) {
+        tbl_profiles entity = profileRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
         entity.setUsername(profileDto.getUsername());
         entity.setEmail(profileDto.getEmail());
@@ -39,17 +41,17 @@ public class ProfileServiceImpl implements ProfileService{
         tbl_profiles update = profileRepository.save(entity);
         return maptoDto(update);
     }
+
     @Override
     public BecomeProviderResponseDto becomeProvider(String email,
-                                                    BecomeProviderRequestDto request) {
+            BecomeProviderRequestDto request) {
         tbl_profiles profile = profileRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
 
         if (providerDetailsRepository.findByProfile(profile).isPresent()) {
             return new BecomeProviderResponseDto(
                     false,
-                    "You are already registered as a provider."
-            );
+                    "You are already registered as a provider.");
         }
         tbl_provider_details provider = new tbl_provider_details();
         provider.setProfile(profile);
@@ -61,11 +63,10 @@ public class ProfileServiceImpl implements ProfileService{
         providerDetailsRepository.save(provider);
         return new BecomeProviderResponseDto(
                 true,
-                "Provider application submitted successfully. It is under admin review."
-        );
+                "Provider application submitted successfully. It is under admin review.");
     }
 
-    public ProfileDto maptoDto(tbl_profiles entity){
+    public ProfileDto maptoDto(tbl_profiles entity) {
         ProfileDto dto = new ProfileDto();
         dto.setUsername(entity.getUsername());
         dto.setEmail(entity.getEmail());

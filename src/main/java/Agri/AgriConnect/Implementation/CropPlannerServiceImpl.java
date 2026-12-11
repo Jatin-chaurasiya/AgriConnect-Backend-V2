@@ -1,244 +1,432 @@
 package Agri.AgriConnect.Implementation;
 
 import Agri.AgriConnect.Dto.CropPlannerRequest;
+import Agri.AgriConnect.Dto.CropPlannerResponse;
 import Agri.AgriConnect.Dto.CropProfileDto;
+import Agri.AgriConnect.Dto.WeatherResponse;
+import Agri.AgriConnect.Exception.CropPlannerException;
 import Agri.AgriConnect.Service.CropPlannerService;
 import Agri.AgriConnect.Service.CropProfileService;
+import Agri.AgriConnect.Service.DistrictRainfallService;
 import Agri.AgriConnect.Service.GeminiService;
+import Agri.AgriConnect.Service.WeatherService;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 @Service
 public class CropPlannerServiceImpl implements CropPlannerService {
 
+    private static final Map<String, Integer> IRRIGATION_LEVELS = Map.of(
+            "low", 1,
+            "moderate", 2,
+            "medium", 2,
+            "high", 3);
+
     private final GeminiService geminiService;
     private final CropProfileService cropProfileService;
+    private final WeatherService weatherService;
+    private final DistrictRainfallService districtRainfallService;
 
     public CropPlannerServiceImpl(
             GeminiService geminiService,
-            CropProfileService cropProfileService) {
-
+            CropProfileService cropProfileService,
+            WeatherService weatherService,
+            DistrictRainfallService districtRainfallService) {
         this.geminiService = geminiService;
         this.cropProfileService = cropProfileService;
+        this.weatherService = weatherService;
+        this.districtRainfallService = districtRainfallService;
     }
 
     @Override
-    public String generatePlanner(CropPlannerRequest request) {
+    public CropPlannerResponse generatePlanner(CropPlannerRequest request) {
+        validateSelectedCropContext(request);
+        resolveWeatherDetails(request);
 
-        // 1. Get selected crop profile
-        CropProfileDto cropProfile =
-                cropProfileService.getCropProfile(
-                        request.getSelectedCrop()
-                );
+        CropProfileDto profile = cropProfileService.getCropProfile(request.getSelectedCrop());
+        ConditionComparison comparison = compareConditions(request, profile);
 
-        // 2. Build personalized prompt
-        String prompt = buildPrompt(request, cropProfile);
+        String prompt = buildPrompt(request, profile, comparison);
+        CropPlannerResponse response = geminiService.generateCropPlan(prompt);
 
-        // 3. Generate planner using Gemini
-        return geminiService.generateText(prompt);
+        response.setSelectedCrop(profile.getCropName());
+        mergeConditionAnalysis(response, comparison);
+        return response;
+    }
+
+    private void resolveWeatherDetails(CropPlannerRequest request) {
+        CropPlannerRequest.FarmerDetails farmer = request.getFarmerDetails();
+        CropPlannerRequest.WeatherDetails weather = request.getWeatherDetails();
+        if (weather == null) {
+            weather = new CropPlannerRequest.WeatherDetails();
+            request.setWeatherDetails(weather);
+        }
+
+        if (weather.getTemperature() == null || weather.getHumidity() == null) {
+            WeatherResponse liveWeather = weatherService.getWeatherData(
+                    farmer.getState(),
+                    farmer.getDistrict(),
+                    farmer.getVillage());
+            if (weather.getTemperature() == null) {
+                weather.setTemperature(liveWeather.getTemperature());
+            }
+            if (weather.getHumidity() == null) {
+                weather.setHumidity((double) liveWeather.getHumidity());
+            }
+        }
+
+        if (weather.getRainfall() == null) {
+            Double rainfall = districtRainfallService.getRainfall(
+                    farmer.getState(),
+                    farmer.getDistrict(),
+                    farmer.getSeason());
+            weather.setRainfall(rainfall);
+        }
+    }
+
+    private void validateSelectedCropContext(CropPlannerRequest request) {
+        List<String> recommended = request.getRecommendedCrops();
+        if (recommended == null || recommended.isEmpty()) {
+            return;
+        }
+        if (recommended.size() > 3) {
+            throw new CropPlannerException(
+                    HttpStatus.BAD_REQUEST,
+                    "Recommended crops list must contain at most 3 crops from the recommendation model");
+        }
+
+        String selected = request.getSelectedCrop().trim();
+        boolean foundInTop3 = recommended.stream()
+                .filter(c -> c != null && !c.isBlank())
+                .anyMatch(c -> c.trim().equalsIgnoreCase(selected));
+
+        if (!foundInTop3) {
+            throw new CropPlannerException(
+                    HttpStatus.BAD_REQUEST,
+                    "Selected crop '" + selected + "' does not belong to the top 3 recommended crops");
+        }
+    }
+
+    private ConditionComparison compareConditions(CropPlannerRequest request, CropProfileDto profile) {
+        CropPlannerRequest.FarmerDetails farmer = request.getFarmerDetails();
+        CropPlannerRequest.WeatherDetails weather = request.getWeatherDetails();
+
+        List<String> matching = new ArrayList<>();
+        List<String> mismatching = new ArrayList<>();
+        List<String> risks = new ArrayList<>();
+        List<String> missingInfo = new ArrayList<>();
+        List<String> precautions = new ArrayList<>();
+
+        // 1. State suitability
+        if (containsIgnoreCase(profile.getStates(), farmer.getState())) {
+            matching.add("State (" + farmer.getState() + ") is among the suitable states for " + profile.getCropName());
+        } else {
+            mismatching.add("State (" + farmer.getState() + ") is outside the primary reference states ("
+                    + profile.getStates() + ")");
+            risks.add("Regional agro-climatic practices and local variety availability may differ in "
+                    + farmer.getState());
+            precautions.add("Consult the local KVK or state agriculture department for locally adapted varieties.");
+        }
+
+        // 2. Season suitability
+        if (containsIgnoreCase(profile.getSeasons(), farmer.getSeason())) {
+            matching.add("Season (" + farmer.getSeason() + ") matches the recommended season (" + profile.getSeasons()
+                    + ")");
+        } else {
+            mismatching.add("Season (" + farmer.getSeason() + ") does not match the recommended season ("
+                    + profile.getSeasons() + ")");
+            risks.add("Off-season cultivation increases stress from temperature, photoperiod, and pest pressure");
+        }
+
+        // 3. Soil compatibility
+        if (containsIgnoreCase(profile.getSoilTypes(), farmer.getSoilType())) {
+            matching.add("Soil type (" + farmer.getSoilType() + ") is compatible (" + profile.getSoilTypes() + ")");
+        } else {
+            mismatching.add("Soil type (" + farmer.getSoilType() + ") differs from ideal soils ("
+                    + profile.getSoilTypes() + ")");
+            risks.add("Suboptimal water retention, drainage, or nutrient availability in " + farmer.getSoilType()
+                    + " soil");
+            precautions.add("Perform soil testing and amend organic matter/drainage as recommended by local experts.");
+        }
+
+        // 4. Irrigation compatibility
+        compareIrrigation(farmer.getIrrigation(), profile.getIrrigation(), matching, mismatching, risks, precautions);
+
+        // 5. Temperature range
+        double temp = weather.getTemperature();
+        if (temp >= profile.getTempMin() && temp <= profile.getTempMax()) {
+            matching.add(String.format("Temperature (%.1f°C) is within the suitable range (%.1f–%.1f°C)",
+                    temp, profile.getTempMin(), profile.getTempMax()));
+        } else {
+            mismatching.add(String.format("Temperature (%.1f°C) is outside the suitable range (%.1f–%.1f°C)",
+                    temp, profile.getTempMin(), profile.getTempMax()));
+            risks.add(temp < profile.getTempMin()
+                    ? "Low temperature may delay germination and vegetative growth"
+                    : "High temperature may cause heat stress, moisture loss, and flower drop");
+        }
+
+        // 6. Humidity range
+        double humidity = weather.getHumidity();
+        if (humidity >= profile.getHumidityMin() && humidity <= profile.getHumidityMax()) {
+            matching.add(String.format("Humidity (%.1f%%) is within the suitable range (%.1f–%.1f%%)",
+                    humidity, profile.getHumidityMin(), profile.getHumidityMax()));
+        } else {
+            mismatching.add(String.format("Humidity (%.1f%%) is outside the suitable range (%.1f–%.1f%%)",
+                    humidity, profile.getHumidityMin(), profile.getHumidityMax()));
+            risks.add(humidity > profile.getHumidityMax()
+                    ? "Excess humidity increases fungal and bacterial disease risk"
+                    : "Low humidity increases evapotranspiration and moisture stress");
+        }
+
+        // 7. Rainfall range
+        double rainfall = weather.getRainfall();
+        if (rainfall >= profile.getRainfallMin() && rainfall <= profile.getRainfallMax()) {
+            matching.add(String.format("Rainfall (%.1f mm) is within the suitable range (%.1f–%.1f mm)",
+                    rainfall, profile.getRainfallMin(), profile.getRainfallMax()));
+        } else {
+            mismatching.add(String.format("Rainfall (%.1f mm) is outside the suitable range (%.1f–%.1f mm)",
+                    rainfall, profile.getRainfallMin(), profile.getRainfallMax()));
+            risks.add(rainfall < profile.getRainfallMin()
+                    ? "Rainfall deficit will require supplemental irrigation"
+                    : "Excess rainfall may cause waterlogging and root rot; ensure field drainage");
+        }
+
+        // 8. Previous crop compatibility
+        if (farmer.getPreviousCrop() == null || farmer.getPreviousCrop().isBlank()) {
+            missingInfo.add(
+                    "Previous crop was not provided; soil nutrient carryover and pest cycle risks cannot be verified.");
+            precautions.add("Conduct a soil health test before finalizing basal fertilizer application.");
+        } else if (containsIgnoreCase(profile.getPreviousCropSuitable(), farmer.getPreviousCrop())) {
+            matching.add(
+                    "Previous crop (" + farmer.getPreviousCrop() + ") is compatible with " + profile.getCropName());
+        } else {
+            mismatching
+                    .add("Previous crop (" + farmer.getPreviousCrop() + ") is not listed among ideal preceding crops ("
+                            + profile.getPreviousCropSuitable() + ")");
+            risks.add("Potential nutrient depletion or shared pest/disease carryover from " + farmer.getPreviousCrop());
+            precautions
+                    .add("Inspect field residue, practice deep summer ploughing if needed, and consider soil testing.");
+        }
+
+        if (farmer.getVillage() == null || farmer.getVillage().isBlank()) {
+            missingInfo
+                    .add("Village name was not provided; micro-level local advisory is generalized to district level.");
+        }
+
+        return new ConditionComparison(matching, mismatching, risks, missingInfo, precautions);
+    }
+
+    private void compareIrrigation(
+            String farmerIrrigation,
+            String requiredIrrigation,
+            List<String> matching,
+            List<String> mismatching,
+            List<String> risks,
+            List<String> precautions) {
+
+        Integer farmerLevel = IRRIGATION_LEVELS.get(farmerIrrigation.trim().toLowerCase(Locale.ROOT));
+        Integer requiredLevel = IRRIGATION_LEVELS.get(requiredIrrigation.trim().toLowerCase(Locale.ROOT));
+
+        if (farmerLevel != null && requiredLevel != null) {
+            if (farmerLevel >= requiredLevel) {
+                matching.add("Irrigation availability (" + farmerIrrigation + ") meets the crop requirement ("
+                        + requiredIrrigation + ")");
+            } else {
+                mismatching.add("Irrigation availability (" + farmerIrrigation
+                        + ") is lower than the crop requirement (" + requiredIrrigation + ")");
+                risks.add(
+                        "Insufficient water availability during critical growth stages may reduce crop establishment and yield");
+                precautions.add(
+                        "Plan moisture conservation (mulching, scheduling at critical stages) or verify supplemental water access.");
+            }
+        } else if (farmerIrrigation.trim().equalsIgnoreCase(requiredIrrigation.trim())) {
+            matching.add("Irrigation availability (" + farmerIrrigation + ") matches the crop requirement ("
+                    + requiredIrrigation + ")");
+        } else {
+            mismatching.add("Irrigation availability (" + farmerIrrigation + ") differs from crop requirement ("
+                    + requiredIrrigation + ")");
+            risks.add("Irrigation mismatch requires careful water scheduling");
+        }
+    }
+
+    private boolean containsIgnoreCase(String pipeDelimitedValues, String target) {
+        if (pipeDelimitedValues == null || target == null || target.isBlank()) {
+            return false;
+        }
+        String normalizedTarget = target.trim().toLowerCase(Locale.ROOT);
+        return Arrays.stream(pipeDelimitedValues.split("\\|"))
+                .map(s -> s.trim().toLowerCase(Locale.ROOT))
+                .anyMatch(v -> v.equals(normalizedTarget));
+    }
+
+    private void mergeConditionAnalysis(CropPlannerResponse response, ConditionComparison comparison) {
+        CropPlannerResponse.ConditionAnalysis analysis = response.getConditionAnalysis();
+
+        Set<String> mergedMatching = new LinkedHashSet<>(comparison.matchingConditions());
+        mergedMatching.addAll(analysis.getMatchingConditions());
+        analysis.setMatchingConditions(new ArrayList<>(mergedMatching));
+
+        Set<String> mergedMismatching = new LinkedHashSet<>(comparison.mismatchingConditions());
+        mergedMismatching.addAll(analysis.getMismatchingConditions());
+        analysis.setMismatchingConditions(new ArrayList<>(mergedMismatching));
+
+        Set<String> mergedRisks = new LinkedHashSet<>(comparison.potentialRisks());
+        mergedRisks.addAll(analysis.getPotentialRisks());
+        analysis.setPotentialRisks(new ArrayList<>(mergedRisks));
     }
 
     private String buildPrompt(
             CropPlannerRequest request,
-            CropProfileDto profile) {
+            CropProfileDto profile,
+            ConditionComparison comparison) {
+
+        CropPlannerRequest.FarmerDetails farmer = request.getFarmerDetails();
+        CropPlannerRequest.WeatherDetails weather = request.getWeatherDetails();
 
         return """
-                You are an expert agricultural farming assistant
-                specializing in practical farming recommendations for Indian farmers.
+                You are an expert Indian agricultural cultivation planning assistant.
+                Generate a practical, honest, and personalized cultivation plan ONLY for the selected crop: "%s".
 
-                Your task is to create a personalized and practical
-                crop cultivation planner based on the farmer's actual information.
+                STRICT RULES:
+                1. Plan ONLY for "%s". Do NOT recommend or switch to another crop.
+                2. Do NOT classify the crop as completely suitable if there are mismatching conditions or risks; state mismatches and risks honestly.
+                3. Personalize land preparation, seed needs, fertilizer guidance, irrigation, and estimated expenses for the farmer's exact land area (%.2f acres) and available budget (₹%.2f INR).
+                4. Clearly identify potentially expensive activities. If estimated costs may exceed ₹%.2f, explicitly warn the farmer in budgetBreakdown, recommendations, and importantPrecautions, and suggest practical cost-management alternatives.
+                5. Do NOT guarantee profit, yield, or income.
+                6. Do NOT invent exact chemical fertilizer dosages or unverified prices; where exact dosages or local input prices depend on soil health or local market rates, advise consulting the nearest Krishi Vigyan Kendra (KVK) or local agricultural expert.
+                7. Return ONLY a valid JSON object matching the exact schema below. Do not include markdown fences or extra text.
 
-                IMPORTANT INSTRUCTIONS
-                ----------------------
-                - Give highest priority to the farmer's actual data.
-                - Use the crop profile only as internal agricultural reference.
-                - Do not show or mention the crop profile to the farmer.
-                - Do not create a comparison table.
-                - Do not expose internal crop requirements or technical reference data.
-                - Do not change or replace farmer-provided values.
-                - Do not invent missing farmer or weather information.
-                - The selected crop must remain the main crop of the planner.
-                - Consider the farmer's actual land area and budget.
-                - Personalize recommendations according to location, season,
-                  soil, irrigation, previous crop and weather.
-                - Keep the language simple, practical and farmer-friendly.
-                - Avoid unnecessary technical explanations.
-                - If any condition requires special attention, explain the
-                  practical action the farmer should take instead of showing
-                  internal comparison data.
+                FARMER & WEATHER CONTEXT:
+                - State: %s
+                - District: %s
+                - Village: %s
+                - Season: %s
+                - Soil Type: %s
+                - Irrigation Availability: %s
+                - Previous Crop: %s
+                - Temperature: %.1f °C
+                - Humidity: %.1f %%
+                - Rainfall: %.1f mm
+                - Land Area: %.2f acres
+                - Available Budget: ₹%.2f INR
 
-                ==========================================
-                FARMER INFORMATION
-                ==========================================
+                REFERENCE CROP PROFILE (FROM VERIFIED PROJECT CSV):
+                - Crop Name: %s
+                - Suitable States: %s
+                - Suitable Seasons: %s
+                - Suitable Soil Types: %s
+                - Required Irrigation: %s
+                - Temperature Range: %.1f - %.1f °C
+                - Humidity Range: %.1f - %.1f %%
+                - Rainfall Range: %.1f - %.1f mm
+                - Suitable Previous Crops: %s
 
-                State: %s
-                District: %s
-                Village: %s
+                CONDITION COMPARISON & IDENTIFIED RISKS:
+                - Matching Conditions: %s
+                - Mismatching Conditions: %s
+                - Potential Risks: %s
+                - Missing Information: %s
+                - Additional Precautions: %s
 
-                Season: %s
-                Soil Type: %s
-                Irrigation: %s
-                Previous Crop: %s
+                REQUIRED JSON OUTPUT SCHEMA:
+                {
+                  "selectedCrop": "%s",
+                  "overallSuitability": "Suitable | Moderately Suitable | High Risk / Not Ideal",
+                  "suitabilityExplanation": "Clear explanation based on farmer conditions vs crop profile, covering why it fits or where mismatches exist.",
+                  "conditionAnalysis": {
+                    "matchingConditions": ["string"],
+                    "mismatchingConditions": ["string"],
+                    "potentialRisks": ["string"]
+                  },
+                  "cultivationPlan": {
+                    "preparation": "Pre-cultivation checks, soil testing, seed treatment, and risk readiness",
+                    "landPreparation": "Land preparation steps tailored to %.2f acres and %s soil",
+                    "sowing": "Sowing/transplanting timing, spacing, and seed requirement guidance for %.2f acres",
+                    "fertilizerManagement": "Practical nutrient management guidance with KVK/soil-test advisory",
+                    "irrigationManagement": "Irrigation schedule tailored to %s availability and %.1f mm rainfall",
+                    "weedManagement": "Practical weed control schedule",
+                    "pestAndDiseaseManagement": "Key pests/diseases to monitor under current weather and preventive steps",
+                    "harvesting": "Maturity signs, harvesting method, and pre-harvest precautions"
+                  },
+                  "growthTimeline": [
+                    {
+                      "stage": "Stage name",
+                      "timeframe": "e.g. Days 1-15",
+                      "activities": "Key farmer actions in this stage"
+                    }
+                  ],
+                  "budgetBreakdown": [
+                    {
+                      "category": "e.g. Land Preparation / Seeds / Nutrients / Irrigation / Pest Control / Harvesting & Labor",
+                      "estimatedCostInr": "Estimated range in INR for %.2f acres (note if budget is tight/exceeded)",
+                      "allocationNotes": "Practical allocation and cost-saving tips within ₹%.2f"
+                    }
+                  ],
+                  "riskManagement": ["Practical risk mitigation actions"],
+                  "recommendations": ["Actionable farmer-specific recommendations including budget/KVK advice"],
+                  "importantPrecautions": ["Critical pre-sowing, weather, and pre-harvest precautions"]
+                }
+                """
+                .formatted(
+                        profile.getCropName(),
+                        profile.getCropName(),
+                        request.getLandArea(),
+                        request.getBudget(),
+                        request.getBudget(),
+                        farmer.getState(),
+                        farmer.getDistrict(),
+                        (farmer.getVillage() == null || farmer.getVillage().isBlank()) ? "Not provided"
+                                : farmer.getVillage(),
+                        farmer.getSeason(),
+                        farmer.getSoilType(),
+                        farmer.getIrrigation(),
+                        (farmer.getPreviousCrop() == null || farmer.getPreviousCrop().isBlank()) ? "Not provided"
+                                : farmer.getPreviousCrop(),
+                        weather.getTemperature(),
+                        weather.getHumidity(),
+                        weather.getRainfall(),
+                        request.getLandArea(),
+                        request.getBudget(),
+                        profile.getCropName(),
+                        profile.getStates(),
+                        profile.getSeasons(),
+                        profile.getSoilTypes(),
+                        profile.getIrrigation(),
+                        profile.getTempMin(),
+                        profile.getTempMax(),
+                        profile.getHumidityMin(),
+                        profile.getHumidityMax(),
+                        profile.getRainfallMin(),
+                        profile.getRainfallMax(),
+                        profile.getPreviousCropSuitable(),
+                        comparison.matchingConditions(),
+                        comparison.mismatchingConditions(),
+                        comparison.potentialRisks(),
+                        comparison.missingInformation(),
+                        comparison.additionalPrecautions(),
+                        profile.getCropName(),
+                        request.getLandArea(),
+                        farmer.getSoilType(),
+                        request.getLandArea(),
+                        farmer.getIrrigation(),
+                        weather.getRainfall(),
+                        request.getLandArea(),
+                        request.getBudget());
+    }
 
-                ==========================================
-                CURRENT WEATHER DATA
-                ==========================================
-
-                Temperature: %s °C
-                Humidity: %s %%
-                Rainfall: %s mm
-
-                ==========================================
-                SELECTED CROP
-                ==========================================
-
-                Crop: %s
-
-                ==========================================
-                FARMER RESOURCES
-                ==========================================
-
-                Land Area: %s acres
-                Budget: ₹%s
-
-                ==========================================
-                INTERNAL CROP PROFILE REFERENCE
-                ==========================================
-
-                Crop Name: %s
-                Suitable States: %s
-                Suitable Seasons: %s
-                Suitable Soil Types: %s
-                Recommended Irrigation: %s
-
-                Temperature Range: %s - %s °C
-                Humidity Range: %s - %s %%
-                Rainfall Range: %s - %s mm
-
-                Suitable Previous Crops: %s
-
-                ==========================================
-                PLANNER GENERATION
-                ==========================================
-
-                Generate ONLY a personalized farming planner.
-
-                Include the following sections:
-
-                1. Crop Suitability Summary
-
-                Explain briefly why the selected crop is suitable
-                for the farmer's current farming conditions.
-
-                2. Land Preparation
-
-                Give practical steps according to the selected crop,
-                soil type and land area.
-
-                3. Seed Selection and Sowing
-
-                Provide suitable seed and sowing guidance.
-
-                4. Fertilizer and Nutrient Management
-
-                Provide a practical fertilizer and nutrient plan
-                suitable for the crop and given land area.
-
-                5. Irrigation Plan
-
-                Give irrigation guidance based on crop, soil,
-                irrigation availability and rainfall.
-
-                6. Weed Management
-
-                Provide practical weed management steps.
-
-                7. Pest and Disease Precautions
-
-                Mention important risks based on the crop and
-                current weather conditions and provide practical
-                preventive actions.
-
-                8. Crop Cultivation Timeline
-
-                Provide a simple timeline from sowing to harvesting.
-
-                9. Budget Plan
-
-                Allocate the farmer's given total budget according
-                to the given land area.
-
-                The total estimated expenditure MUST NOT exceed
-                the farmer's provided budget.
-
-                10. Expected Yield
-
-                Give a realistic expected yield range for the
-                given land area.
-
-                11. Harvesting Guidance
-
-                Explain when and how the crop should be harvested.
-
-                12. Important Farmer-Specific Recommendations
-
-                Give the most important recommendations specifically
-                based on this farmer's location, weather, soil,
-                irrigation, previous crop, land area and budget.
-
-                ==========================================
-                FINAL RESPONSE RULES
-                ==========================================
-
-                - Do not show crop profile data.
-                - Do not show requirement ranges.
-                - Do not show comparison tables.
-                - Do not mention that an internal crop profile was used.
-                - Do not repeat all farmer input values unnecessarily.
-                - Focus on actionable farming guidance.
-                - Keep the response well structured.
-                - Use headings, bullet points and tables where useful.
-                - Make the planner easy for an Indian farmer to understand.
-                """.formatted(
-
-                // Farmer information
-                request.getState(),
-                request.getDistrict(),
-                request.getVillage(),
-                request.getSeason(),
-                request.getSoilType(),
-                request.getIrrigation(),
-                request.getPreviousCrop(),
-
-                // Weather
-                request.getTemperature(),
-                request.getHumidity(),
-                request.getRainfall(),
-
-                // Selected crop
-                request.getSelectedCrop(),
-
-                // Farmer resources
-                request.getLandArea(),
-                request.getBudget(),
-
-                // Internal crop profile
-                profile.getCropName(),
-                profile.getStates(),
-                profile.getSeasons(),
-                profile.getSoilTypes(),
-                profile.getIrrigation(),
-
-                profile.getTempMin(),
-                profile.getTempMax(),
-
-                profile.getHumidityMin(),
-                profile.getHumidityMax(),
-
-                profile.getRainfallMin(),
-                profile.getRainfallMax(),
-
-                profile.getPreviousCropSuitable()
-        );
+    private record ConditionComparison(
+            List<String> matchingConditions,
+            List<String> mismatchingConditions,
+            List<String> potentialRisks,
+            List<String> missingInformation,
+            List<String> additionalPrecautions) {
     }
 }

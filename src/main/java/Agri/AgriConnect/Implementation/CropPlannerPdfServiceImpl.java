@@ -221,7 +221,7 @@ public class CropPlannerPdfServiceImpl implements CropPlannerPdfService {
         }
 
         NumberFormat format =
-                NumberFormat.getCurrencyInstance(new Locale("en","IN"));
+                NumberFormat.getCurrencyInstance(Locale.of("en","IN"));
 
         return format.format(amount);
 

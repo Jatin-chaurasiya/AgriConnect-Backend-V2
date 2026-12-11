@@ -5,8 +5,6 @@ import Agri.AgriConnect.Service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
@@ -28,111 +26,106 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
-    private final CustomUserDetailsService customUserDetailsService;
-    private final JwtRequestFilter jwtRequestFilter;
+        private final CustomUserDetailsService customUserDetailsService;
+        private final JwtRequestFilter jwtRequestFilter;
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        @Bean
+        public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http
-                .cors(cors -> {})
-                .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(auth -> auth
+                http
+                                .cors(cors -> {
+                                })
+                                .csrf(AbstractHttpConfigurer::disable)
+                                .authorizeHttpRequests(auth -> auth
 
-                        // Public APIs
-                        .requestMatchers("/auth/**").permitAll()
-                        .requestMatchers("/weather/**").permitAll()
-                        .requestMatchers("/chat/**").permitAll()
-                        .requestMatchers("/schemes/**").permitAll()
-                        .requestMatchers("/api/crop/**").permitAll()
-                        .requestMatchers("/crop-planner/**").permitAll()
-                        .requestMatchers("/test/send-email").permitAll()
-                        .requestMatchers("/api/gemini/**").permitAll()
+                                                // Public APIs
+                                                .requestMatchers("/auth/**").permitAll()
+                                                .requestMatchers("/weather/**").permitAll()
+                                                .requestMatchers("/chat/**").permitAll()
+                                                .requestMatchers("/schemes/**").permitAll()
+                                                .requestMatchers("/api/crop/**").permitAll()
+                                                .requestMatchers("/crop-planner/**").permitAll()
+                                                .requestMatchers("/test/send-email").permitAll()
+                                                .requestMatchers("/api/gemini/**").permitAll()
 
-                        // Farmer APIs
-                        .requestMatchers("/farmer/**").hasRole("FARMER")
-                        .requestMatchers("/profile/farmer/**").hasRole("FARMER")
-                        .requestMatchers("/profile/become-provider")
-                        .hasRole("FARMER")
+                                                // Farmer APIs
+                                                .requestMatchers("/farmer/**").hasRole("FARMER")
+                                                .requestMatchers("/profile/farmer/**").hasRole("FARMER")
+                                                .requestMatchers("/profile/become-provider")
+                                                .hasRole("FARMER")
 
-                        // Provider APIs
-                        .requestMatchers("/provider/**").hasRole("PROVIDER")
-                        .requestMatchers("/bookings/provider/**")
-                        .hasRole("PROVIDER")
-                        .requestMatchers("/profile/provider/**").hasRole("PROVIDER")
+                                                // Provider APIs
+                                                .requestMatchers("/provider/**").hasRole("PROVIDER")
+                                                .requestMatchers("/bookings/provider/**")
+                                                .hasRole("PROVIDER")
+                                                .requestMatchers("/profile/provider/**").hasRole("PROVIDER")
 
-                        // Admin APIs
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                                                // Admin APIs
+                                                .requestMatchers("/admin/**").hasRole("ADMIN")
 
-                        // Temporary Test APIs
-                        .requestMatchers("/test/farmer").hasRole("FARMER")
-                        .requestMatchers("/test/provider").hasRole("PROVIDER")
-                        .requestMatchers("/test/admin").hasRole("ADMIN")
+                                                // Temporary Test APIs
+                                                .requestMatchers("/test/farmer").hasRole("FARMER")
+                                                .requestMatchers("/test/provider").hasRole("PROVIDER")
+                                                .requestMatchers("/test/admin").hasRole("ADMIN")
 
-                        .anyRequest().authenticated()
-                )
-                .sessionManagement(session ->
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                )
-                .authenticationProvider(daoAuthenticationProvider())
-                .addFilterBefore(jwtRequestFilter,
-                        UsernamePasswordAuthenticationFilter.class);
+                                                .anyRequest().authenticated())
+                                .sessionManagement(session -> session
+                                                .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                                .authenticationProvider(daoAuthenticationProvider())
+                                .addFilterBefore(jwtRequestFilter,
+                                                UsernamePasswordAuthenticationFilter.class);
 
-        return http.build();
-    }
+                return http.build();
+        }
 
-    @Bean
-    public DaoAuthenticationProvider daoAuthenticationProvider() {
+        @Bean
+        public DaoAuthenticationProvider daoAuthenticationProvider() {
 
-        DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider(customUserDetailsService);
+                DaoAuthenticationProvider provider = new DaoAuthenticationProvider(customUserDetailsService);
 
-        provider.setPasswordEncoder(passwordEncoder());
+                provider.setPasswordEncoder(passwordEncoder());
 
-        return provider;
-    }
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        System.out.println(new BCryptPasswordEncoder().encode("admin123"));
+                return provider;
+        }
 
-        CorsConfiguration configuration = new CorsConfiguration();
+        @Bean
+        public CorsConfigurationSource corsConfigurationSource() {
+                System.out.println(new BCryptPasswordEncoder().encode("admin123"));
 
-        configuration.setAllowCredentials(true);
-        configuration.setAllowedOrigins(
-                List.of(
-                        "http://localhost:5173",
-                        "https://agri-connect-89.netlify.app",
-                        "http://agriconnect.jatindev.xyz"
-                )
-        );
+                CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedHeaders(
-                java.util.List.of("*")
-        );
+                configuration.setAllowCredentials(true);
+                configuration.setAllowedOrigins(
+                                List.of(
+                                                "http://localhost:5173",
+                                                "https://agri-connect-89.netlify.app",
+                                                "http://agriconnect.jatindev.xyz"));
 
-        configuration.setAllowedMethods(
-                java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
-        );
+                configuration.setAllowedHeaders(
+                                java.util.List.of("*"));
 
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+                configuration.setAllowedMethods(
+                                java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
-        source.registerCorsConfiguration("/**", configuration);
+                UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 
-        return source;
-    }
+                source.registerCorsConfiguration("/**", configuration);
 
-    @Bean
-    public AuthenticationManager authenticationManager() {
-        return new ProviderManager(daoAuthenticationProvider());
-    }
+                return source;
+        }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-    @Bean
-    public RestTemplate restTemplate() {
-        return new RestTemplate();
-    }
+        @Bean
+        public AuthenticationManager authenticationManager() {
+                return new ProviderManager(daoAuthenticationProvider());
+        }
+
+        @Bean
+        public PasswordEncoder passwordEncoder() {
+                return new BCryptPasswordEncoder();
+        }
+
+        @Bean
+        public RestTemplate restTemplate() {
+                return new RestTemplate();
+        }
 }
