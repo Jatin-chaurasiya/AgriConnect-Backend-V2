@@ -5,12 +5,15 @@ import Agri.AgriConnect.Entity.Booking;
 import Agri.AgriConnect.Entity.ServiceEntity;
 import Agri.AgriConnect.Entity.tbl_profiles;
 import Agri.AgriConnect.Enum.BookingStatus;
+import Agri.AgriConnect.Enum.NotificationType;
+import Agri.AgriConnect.Exception.CropPlannerException;
 import Agri.AgriConnect.Repository.BookingRepository;
 import Agri.AgriConnect.Repository.ProfileRepository;
 import Agri.AgriConnect.Repository.ProviderDetailsRepository;
 import Agri.AgriConnect.Repository.ServiceRepository;
 import Agri.AgriConnect.Service.BookingService;
 import Agri.AgriConnect.Service.EmailService;
+import Agri.AgriConnect.Service.NotificationService;
 import Agri.AgriConnect.Util.RazorpaySignatureUtil;
 import com.razorpay.Order;
 import com.razorpay.RazorpayClient;
@@ -20,7 +23,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import Agri.AgriConnect.Entity.tbl_provider_details;
@@ -42,6 +47,7 @@ public class BookingServiceImpl implements BookingService {
     private final ProfileRepository profileRepository;
     private final RazorpaySignatureUtil razorpaySignatureUtil;
     private final ProviderDetailsRepository providerDetailsRepository;
+    private final NotificationService notificationService;
 
     @Value("${razorpay.key.secret}")
     private String razorpayKeySecret;
@@ -55,7 +61,12 @@ public class BookingServiceImpl implements BookingService {
         try {
 
             ServiceEntity service = serviceRepository.findById(request.getServiceId())
-                    .orElseThrow(() -> new RuntimeException("Service not found"));
+                    .filter(s -> !Boolean.TRUE.equals(s.getDeleted())
+                            && Boolean.TRUE.equals(s.getStatus())
+                            && Boolean.TRUE.equals(s.getAvailability()))
+                    .orElseThrow(() -> new CropPlannerException(
+                            HttpStatus.BAD_REQUEST,
+                            "Service is not available for booking"));
 
             int amount = (int) (service.getPrice() * 100);
 
@@ -88,9 +99,18 @@ public class BookingServiceImpl implements BookingService {
         tbl_profiles farmer = profileRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Farmer not found"));
 
+        if (!farmer.isAccountActive()) {
+            throw new CropPlannerException(HttpStatus.FORBIDDEN, "Farmer account is deactivated");
+        }
+
         // Service Find
         ServiceEntity service = serviceRepository.findById(request.getServiceId())
-                .orElseThrow(() -> new RuntimeException("Service not found"));
+                .filter(s -> !Boolean.TRUE.equals(s.getDeleted())
+                        && Boolean.TRUE.equals(s.getStatus())
+                        && Boolean.TRUE.equals(s.getAvailability()))
+                .orElseThrow(() -> new CropPlannerException(
+                        HttpStatus.BAD_REQUEST,
+                        "Service is not available for booking"));
 
         boolean isValid = razorpaySignatureUtil.verifySignature(
                 request.getRazorpayOrderId(),
@@ -111,6 +131,14 @@ public class BookingServiceImpl implements BookingService {
         );
         Booking savedBooking = bookingRepository.save(booking);
         emailService.sendBookingReceivedEmail(savedBooking);
+        notificationService.createNotification(
+                service.getProvider().getProfile().getId(),
+                "New Booking Request",
+                "New booking #" + savedBooking.getId() + " received for " + service.getServiceName() + ".",
+                NotificationType.BOOKING_CREATED,
+                service.getId(),
+                savedBooking.getId()
+        );
         return convertToResponse(savedBooking);
     }
     @Override
@@ -186,6 +214,10 @@ public class BookingServiceImpl implements BookingService {
                 .orElseThrow(() ->
                         new RuntimeException("Profile not found"));
 
+        if (!profile.isAccountActive()) {
+            throw new CropPlannerException(HttpStatus.FORBIDDEN, "Provider account is deactivated");
+        }
+
         return providerDetailsRepository
                 .findByProfile(profile)
                 .orElseThrow(() ->
@@ -232,6 +264,14 @@ public class BookingServiceImpl implements BookingService {
         booking.setStatus(BookingStatus.ACCEPTED);
         Booking updatedBooking = bookingRepository.save(booking);
         emailService.sendBookingAcceptedEmail(updatedBooking);
+        notificationService.createNotification(
+                updatedBooking.getFarmer().getId(),
+                "Booking Accepted",
+                "Your booking #" + updatedBooking.getId() + " for " + updatedBooking.getService().getServiceName() + " was accepted.",
+                NotificationType.BOOKING_ACCEPTED,
+                updatedBooking.getService().getId(),
+                updatedBooking.getId()
+        );
         return convertToBookingResponse(updatedBooking);
     }
     @Override
@@ -261,6 +301,14 @@ public class BookingServiceImpl implements BookingService {
                 updatedBooking,
                 reason
         );
+        notificationService.createNotification(
+                updatedBooking.getFarmer().getId(),
+                "Booking Rejected",
+                "Your booking #" + updatedBooking.getId() + " for " + updatedBooking.getService().getServiceName() + " was rejected. Reason: " + reason,
+                NotificationType.BOOKING_REJECTED,
+                updatedBooking.getService().getId(),
+                updatedBooking.getId()
+        );
 
         return convertToBookingResponse(updatedBooking);
     }
@@ -282,6 +330,14 @@ public class BookingServiceImpl implements BookingService {
         booking.setStatus(BookingStatus.COMPLETED);
         Booking updatedBooking = bookingRepository.save(booking);
         emailService.sendBookingCompletedEmail(updatedBooking);
+        notificationService.createNotification(
+                updatedBooking.getFarmer().getId(),
+                "Service Completed",
+                "Your booking #" + updatedBooking.getId() + " for " + updatedBooking.getService().getServiceName() + " has been completed.",
+                NotificationType.BOOKING_COMPLETED,
+                updatedBooking.getService().getId(),
+                updatedBooking.getId()
+        );
         return convertToBookingResponse(updatedBooking);
     }
     @Override
@@ -303,6 +359,36 @@ public class BookingServiceImpl implements BookingService {
                         pageable
                 )
                 .map(this::convertToBookingResponse);
+    }
+
+    @Override
+    public Page<BookingResponseDto> getAllProviderBookings(
+            BookingStatus status,
+            int page,
+            int size) {
+
+        tbl_provider_details provider = getCurrentProvider();
+        Pageable pageable = PageRequest.of(page, size);
+
+        if (status != null) {
+            return bookingRepository
+                    .findByProviderAndStatusOrderByBookedAtDesc(provider, status, pageable)
+                    .map(this::convertToBookingResponse);
+        }
+        return bookingRepository
+                .findByProviderOrderByBookedAtDesc(provider, pageable)
+                .map(this::convertToBookingResponse);
+    }
+
+    @Override
+    public BookingResponseDto getProviderBookingDetails(Long bookingId) {
+        tbl_provider_details provider = getCurrentProvider();
+
+        Booking booking = bookingRepository
+                .findByIdAndProvider(bookingId, provider)
+                .orElseThrow(() -> new RuntimeException("Booking not found"));
+
+        return convertToBookingResponse(booking);
     }
     private Booking convertToBooking(
             VerifyPaymentRequestDto request,

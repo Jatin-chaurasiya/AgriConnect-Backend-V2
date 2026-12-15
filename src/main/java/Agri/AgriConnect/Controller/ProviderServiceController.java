@@ -33,6 +33,19 @@ public class ProviderServiceController {
         return ResponseEntity.ok(
                 serviceService.getMyServices(page, size, keyword));
     }
+    @GetMapping("/service/{id}")
+    public ResponseEntity<ServiceResponseDto> getMyServiceById(@PathVariable Long id) {
+        return ResponseEntity.ok(serviceService.getMyServiceById(id));
+    }
+
+    @PatchMapping("/service/{id}/status")
+    public ResponseEntity<ServiceResponseDto> toggleServiceStatus(
+            @PathVariable Long id,
+            @RequestParam(required = false) Boolean status,
+            @RequestParam(required = false) Boolean availability) {
+        return ResponseEntity.ok(serviceService.toggleServiceStatus(id, status, availability));
+    }
+
     @PutMapping("/updateService/{id}")
     public ResponseEntity<ServiceResponseDto> updateService(
             @PathVariable Long id,
@@ -41,9 +54,11 @@ public class ProviderServiceController {
         return ResponseEntity.ok(serviceService.updateService(id, request));
     }
     @DeleteMapping("/deleteService/{id}")
-    public ResponseEntity<String> deleteService(@PathVariable Long id) {
+    public ResponseEntity<String> deleteService(
+            @PathVariable Long id,
+            @RequestParam(required = false) String reason) {
 
-        serviceService.deleteService(id);
+        serviceService.deleteService(id, reason);
 
         return ResponseEntity.ok("Service deleted successfully.");
     }

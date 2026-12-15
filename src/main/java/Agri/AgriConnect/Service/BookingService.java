@@ -1,6 +1,7 @@
 package Agri.AgriConnect.Service;
 
 import Agri.AgriConnect.Dto.*;
+import Agri.AgriConnect.Enum.BookingStatus;
 import org.springframework.data.domain.Page;
 
 public interface BookingService {
@@ -17,6 +18,12 @@ public interface BookingService {
             int page,
             int size
     );
+    Page<BookingResponseDto> getAllProviderBookings(
+            BookingStatus status,
+            int page,
+            int size
+    );
+    BookingResponseDto getProviderBookingDetails(Long bookingId);
     BookingResponseDto acceptBooking(Long bookingId);
     public BookingResponseDto rejectBooking(
             Long bookingId,

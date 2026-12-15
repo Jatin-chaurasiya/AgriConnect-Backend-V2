@@ -1,21 +1,25 @@
 package Agri.AgriConnect.Implementation;
 
-
 import Agri.AgriConnect.Dto.AuthResponseDto;
 import Agri.AgriConnect.Dto.LoginRequestDto;
 import Agri.AgriConnect.Dto.MessageResponseDto;
 import Agri.AgriConnect.Dto.RegisterRequestDto;
 import Agri.AgriConnect.Entity.tbl_profiles;
+import Agri.AgriConnect.Entity.tbl_provider_details;
 import Agri.AgriConnect.Enum.Role;
+import Agri.AgriConnect.Exception.CropPlannerException;
 import Agri.AgriConnect.Repository.ProfileRepository;
+import Agri.AgriConnect.Repository.ProviderDetailsRepository;
 import Agri.AgriConnect.Service.AuthService;
 import Agri.AgriConnect.Service.EmailService;
 import Agri.AgriConnect.Util.JwtUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import Agri.AgriConnect.Entity.tbl_provider_details;
-import Agri.AgriConnect.Repository.ProviderDetailsRepository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -28,118 +32,193 @@ public class AuthServiceImpl implements AuthService {
     private final EmailService emailService;
 
     @Override
+    @Transactional
     public MessageResponseDto register(RegisterRequestDto request) {
-        if (request.getRole() == Role.FARMER) {
-
-            request.setBusinessName(null);
-            request.setPhone(null);
-            request.setAddress(null);
-        }
-
         if (request.getRole() == null) {
-            throw new RuntimeException("Role is required.");
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Role is required.");
+        }
+        return registerForRole(request, request.getRole());
+    }
+
+    @Override
+    @Transactional
+    public MessageResponseDto registerForRole(RegisterRequestDto request, Role targetRole) {
+        if (targetRole == null) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Role is required.");
+        }
+        if (targetRole == Role.ADMIN) {
+            throw new CropPlannerException(HttpStatus.FORBIDDEN, "Admin registration is not allowed.");
+        }
+        if (request.getEmail() == null || request.getEmail().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Email is required.");
+        }
+        if (request.getPassword() == null || request.getPassword().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Password is required.");
         }
 
-        if (request.getRole() == Role.ADMIN) {
-            throw new RuntimeException("Admin registration is not allowed.");
+        if (targetRole == Role.PROVIDER) {
+            validateProviderFields(request);
         }
 
-        if (profileRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already exists");
+        Optional<tbl_profiles> existingOpt = profileRepository.findByEmail(request.getEmail().trim());
+        if (existingOpt.isPresent()) {
+            return addRoleToExistingProfile(existingOpt.get(), request, targetRole);
         }
 
-        if (profileRepository.existsByUsername(request.getUsername())) {
-            throw new RuntimeException("Username already exists");
+        if (request.getUsername() == null || request.getUsername().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Username is required.");
         }
-        if (request.getRole() == Role.PROVIDER) {
-
-            if (request.getBusinessName() == null || request.getBusinessName().isBlank()) {
-                throw new RuntimeException("Business Name is required.");
-            }
-
-            if (request.getPhone() == null || request.getPhone().isBlank()) {
-                throw new RuntimeException("Phone Number is required.");
-            }
-
-            if (request.getAddress() == null || request.getAddress().isBlank()) {
-                throw new RuntimeException("Address is required.");
-            }
+        if (profileRepository.existsByUsername(request.getUsername().trim())) {
+            throw new CropPlannerException(HttpStatus.CONFLICT, "Username already exists.");
         }
+
+        String language = (request.getLanguage() == null || request.getLanguage().isBlank())
+                ? "en"
+                : request.getLanguage().trim();
 
         tbl_profiles profile = tbl_profiles.builder()
-                .username(request.getUsername())
-                .email(request.getEmail())
+                .username(request.getUsername().trim())
+                .email(request.getEmail().trim())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .language(request.getLanguage())
-                .role(request.getRole())
+                .language(language)
+                .role(targetRole)
                 .profileImageUrl(request.getProfileImageUrl())
                 .build();
-
-        // Save profile first
+        profile.addRole(targetRole);
         profile = profileRepository.save(profile);
 
-        // If Provider, save provider details
-        if (request.getRole() == Role.PROVIDER) {
-
+        if (targetRole == Role.PROVIDER) {
             tbl_provider_details provider = tbl_provider_details.builder()
                     .profile(profile)
-                    .businessName(request.getBusinessName())
-                    .phone(request.getPhone())
-                    .address(request.getAddress())
+                    .businessName(request.getBusinessName().trim())
+                    .phone(request.getPhone().trim())
+                    .address(request.getAddress().trim())
                     .verified(false)
                     .build();
-
             providerDetailsRepository.save(provider);
-            // Send Provider Registration Email
-            emailService.sendProviderRegistrationEmail(
-                    profile.getEmail(),
-                    provider.getBusinessName()
-            );
-
+            emailService.sendProviderRegistrationEmail(profile.getEmail(), provider.getBusinessName());
         } else {
+            emailService.sendFarmerRegistrationEmail(profile.getEmail(), profile.getUsername());
+        }
 
-            // Send Farmer Registration Email
-            emailService.sendFarmerRegistrationEmail(
-                    profile.getEmail(),
-                    profile.getUsername()
+        return new MessageResponseDto("User registered successfully");
+    }
+
+    private MessageResponseDto addRoleToExistingProfile(
+            tbl_profiles existing,
+            RegisterRequestDto request,
+            Role targetRole) {
+
+        if (!passwordEncoder.matches(request.getPassword(), existing.getPassword())) {
+            throw new CropPlannerException(
+                    HttpStatus.CONFLICT,
+                    "An account with this email already exists. Provide the matching account password to add this role."
             );
         }
-        return new MessageResponseDto("User registered successfully");
+
+        if (targetRole == Role.FARMER) {
+            if (existing.hasRole(Role.FARMER)) {
+                throw new CropPlannerException(HttpStatus.CONFLICT, "Farmer account already exists for this email.");
+            }
+            existing.addRole(Role.FARMER);
+            profileRepository.save(existing);
+            emailService.sendFarmerRegistrationEmail(existing.getEmail(), existing.getUsername());
+            return new MessageResponseDto("Farmer role linked to existing account successfully");
+        }
+
+        if (targetRole == Role.PROVIDER) {
+            if (existing.hasRole(Role.PROVIDER) || providerDetailsRepository.findByProfile(existing).isPresent()) {
+                throw new CropPlannerException(HttpStatus.CONFLICT, "Service Provider account already exists for this email.");
+            }
+            existing.addRole(Role.PROVIDER);
+            profileRepository.save(existing);
+
+            tbl_provider_details provider = tbl_provider_details.builder()
+                    .profile(existing)
+                    .businessName(request.getBusinessName().trim())
+                    .phone(request.getPhone().trim())
+                    .address(request.getAddress().trim())
+                    .verified(false)
+                    .build();
+            providerDetailsRepository.save(provider);
+            emailService.sendProviderRegistrationEmail(existing.getEmail(), provider.getBusinessName());
+            return new MessageResponseDto("Service Provider role linked to existing account successfully");
+        }
+
+        throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Unsupported role for registration.");
+    }
+
+    private void validateProviderFields(RegisterRequestDto request) {
+        if (request.getBusinessName() == null || request.getBusinessName().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Business Name is required.");
+        }
+        if (request.getPhone() == null || request.getPhone().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Phone Number is required.");
+        }
+        if (request.getAddress() == null || request.getAddress().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Address is required.");
+        }
     }
 
     @Override
     public AuthResponseDto login(LoginRequestDto request) {
+        if (request.getRole() == null) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Role is required.");
+        }
+        return loginForRole(request, request.getRole());
+    }
 
-        tbl_profiles profile = profileRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("Invalid email or password"));
+    @Override
+    public AuthResponseDto loginForRole(LoginRequestDto request, Role targetRole) {
+        if (targetRole == null) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Login role is required.");
+        }
+        if (request.getEmail() == null || request.getEmail().isBlank()
+                || request.getPassword() == null || request.getPassword().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "Email and password are required.");
+        }
+
+        tbl_profiles profile = profileRepository.findByEmail(request.getEmail().trim())
+                .orElseThrow(() -> new CropPlannerException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
 
         if (!passwordEncoder.matches(request.getPassword(), profile.getPassword())) {
-            throw new RuntimeException("Invalid email or password");
+            throw new CropPlannerException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
         }
 
-        // Role Validation
-        if (request.getRole() == Role.FARMER) {
-            if (profile.getRole() != Role.FARMER) {
-                throw new RuntimeException("This account is not registered as a Farmer.");
+        if (!profile.isAccountActive()) {
+            throw new CropPlannerException(HttpStatus.FORBIDDEN, "Account is deactivated. Please contact administrator.");
+        }
+
+        Optional<tbl_provider_details> providerOpt = providerDetailsRepository.findByProfile(profile);
+        boolean isProvider = providerOpt.isPresent();
+
+        if (targetRole == Role.FARMER) {
+            if (!profile.hasRole(Role.FARMER)) {
+                throw new CropPlannerException(HttpStatus.FORBIDDEN, "This account is not registered as a Farmer.");
             }
-        } else if (request.getRole() == Role.PROVIDER) {
-            if (providerDetailsRepository.findByProfile(profile).isEmpty()) {
-                throw new RuntimeException("This account is not registered as a Service Provider.");
+        } else if (targetRole == Role.PROVIDER) {
+            if (!isProvider && !profile.hasRole(Role.PROVIDER)) {
+                throw new CropPlannerException(HttpStatus.FORBIDDEN, "This account is not registered as a Service Provider.");
             }
-        } else if (request.getRole() == Role.ADMIN) {
-            if (profile.getRole() != Role.ADMIN) {
-                throw new RuntimeException("This account is not registered as an Admin.");
+            if (!isProvider) {
+                throw new CropPlannerException(HttpStatus.FORBIDDEN, "Service Provider profile is missing for this account.");
+            }
+        } else if (targetRole == Role.ADMIN) {
+            if (!profile.hasRole(Role.ADMIN)) {
+                throw new CropPlannerException(HttpStatus.FORBIDDEN, "This account is not registered as an Admin.");
             }
         }
 
-        String token = jwtUtil.generateToken(profile.getEmail());
-        boolean isProvider =
-                providerDetailsRepository.findByProfile(profile).isPresent();
+        Long providerId = providerOpt.map(tbl_provider_details::getId).orElse(null);
+        String token = jwtUtil.generateToken(profile.getEmail(), profile.getId(), targetRole, providerId);
+
         return new AuthResponseDto(
                 token,
                 profile.getUsername(),
-                profile.getRole(),
-                isProvider
+                targetRole,
+                isProvider,
+                profile.getId(),
+                providerId
         );
     }
 }

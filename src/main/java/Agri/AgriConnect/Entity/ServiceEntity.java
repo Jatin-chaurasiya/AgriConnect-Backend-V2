@@ -50,6 +50,28 @@ public class ServiceEntity {
     @Builder.Default
     private Boolean status = true;
 
+    @Builder.Default
+    @Column(nullable = false)
+    private Boolean deleted = false;
+
+    @Column(name = "disabled_reason", length = 500)
+    private String disabledReason;
+
+    @Column(name = "disabled_by")
+    private String disabledBy;
+
+    @Column(name = "disabled_at")
+    private LocalDateTime disabledAt;
+
+    @Column(name = "deleted_reason", length = 500)
+    private String deletedReason;
+
+    @Column(name = "deleted_by")
+    private String deletedBy;
+
+    @Column(name = "deleted_at")
+    private LocalDateTime deletedAt;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 

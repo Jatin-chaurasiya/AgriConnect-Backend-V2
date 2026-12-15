@@ -29,8 +29,27 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     );
     void deleteByFarmer(tbl_profiles farmer);
 
+    long countByFarmerId(Long farmerId);
+
+    long countByFarmerIdAndStatus(Long farmerId, BookingStatus status);
+
     // ================= Provider =================
     boolean existsByService(ServiceEntity service);
+
+    boolean existsByServiceAndStatusIn(
+            ServiceEntity service,
+            List<BookingStatus> statuses
+    );
+
+    Page<Booking> findByProviderOrderByBookedAtDesc(
+            tbl_provider_details provider,
+            Pageable pageable
+    );
+
+    long countByProviderAndStatus(
+            tbl_provider_details provider,
+            BookingStatus status
+    );
     Page<Booking> findByProviderAndStatusOrderByBookedAtDesc(
             tbl_provider_details provider,
             BookingStatus status,
@@ -49,5 +68,15 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     boolean existsByProviderAndStatusIn(
             tbl_provider_details provider,
             List<BookingStatus> statuses
+    );
+
+    // ================= Admin =================
+    long countByStatus(BookingStatus status);
+
+    Page<Booking> findAllByOrderByBookedAtDesc(Pageable pageable);
+
+    Page<Booking> findByStatusOrderByBookedAtDesc(
+            BookingStatus status,
+            Pageable pageable
     );
 }

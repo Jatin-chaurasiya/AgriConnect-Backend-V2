@@ -1,6 +1,7 @@
 package Agri.AgriConnect.Controller;
 
 import Agri.AgriConnect.Dto.*;
+import Agri.AgriConnect.Enum.BookingStatus;
 import Agri.AgriConnect.Service.BookingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -95,5 +96,19 @@ public class BookingController {
         return ResponseEntity.ok(
                 bookingService.getBookingHistory(page, size)
         );
+    }
+
+    @GetMapping("/provider/allBookings")
+    public ResponseEntity<Page<BookingResponseDto>> getAllProviderBookings(
+            @RequestParam(required = false) BookingStatus status,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return ResponseEntity.ok(bookingService.getAllProviderBookings(status, page, size));
+    }
+
+    @GetMapping("/provider/booking/{bookingId}")
+    public ResponseEntity<BookingResponseDto> getProviderBookingDetails(
+            @PathVariable Long bookingId) {
+        return ResponseEntity.ok(bookingService.getProviderBookingDetails(bookingId));
     }
 }

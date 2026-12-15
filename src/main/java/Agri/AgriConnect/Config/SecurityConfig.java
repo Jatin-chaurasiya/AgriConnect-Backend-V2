@@ -2,6 +2,7 @@ package Agri.AgriConnect.Config;
 
 import Agri.AgriConnect.Security.JwtRequestFilter;
 import Agri.AgriConnect.Service.CustomUserDetailsService;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -56,9 +57,13 @@ public class SecurityConfig {
 
                                                 // Provider APIs
                                                 .requestMatchers("/provider/**").hasRole("PROVIDER")
+                                                .requestMatchers("/service-provider/**").hasRole("PROVIDER")
                                                 .requestMatchers("/bookings/provider/**")
                                                 .hasRole("PROVIDER")
                                                 .requestMatchers("/profile/provider/**").hasRole("PROVIDER")
+
+                                                // Notification APIs
+                                                .requestMatchers("/notifications/**").authenticated()
 
                                                 // Admin APIs
                                                 .requestMatchers("/admin/**").hasRole("ADMIN")
@@ -69,6 +74,17 @@ public class SecurityConfig {
                                                 .requestMatchers("/test/admin").hasRole("ADMIN")
 
                                                 .anyRequest().authenticated())
+                                .exceptionHandling(ex -> ex
+                                                .authenticationEntryPoint((request, response, authException) -> {
+                                                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                                                        response.setContentType("application/json");
+                                                        response.getWriter().write("{\"message\":\"Authentication required\"}");
+                                                })
+                                                .accessDeniedHandler((request, response, accessDeniedException) -> {
+                                                        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                                                        response.setContentType("application/json");
+                                                        response.getWriter().write("{\"message\":\"Access denied: insufficient permissions\"}");
+                                                }))
                                 .sessionManagement(session -> session
                                                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                                 .authenticationProvider(daoAuthenticationProvider())
@@ -105,7 +121,7 @@ public class SecurityConfig {
                                 java.util.List.of("*"));
 
                 configuration.setAllowedMethods(
-                                java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                                java.util.List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 
                 UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 

@@ -61,6 +61,8 @@ public class ProfileServiceImpl implements ProfileService {
         provider.setVerified(false);
 
         providerDetailsRepository.save(provider);
+        profile.addRole(Agri.AgriConnect.Enum.Role.PROVIDER);
+        profileRepository.save(profile);
         return new BecomeProviderResponseDto(
                 true,
                 "Provider application submitted successfully. It is under admin review.");

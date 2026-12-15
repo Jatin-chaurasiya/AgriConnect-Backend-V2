@@ -57,6 +57,12 @@ public class Booking {
     @Column(length = 500)
     private String rejectionReason;
 
+    @Column(name = "cancelled_by")
+    private String cancelledBy;
+
+    @Column(name = "cancelled_at")
+    private LocalDateTime cancelledAt;
+
     // Razorpay
 
     private String razorpayOrderId;

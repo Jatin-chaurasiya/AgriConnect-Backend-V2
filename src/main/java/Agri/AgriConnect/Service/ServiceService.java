@@ -19,6 +19,9 @@ public interface ServiceService {
             String keyword
     );
     ServiceResponseDto getServiceById(Long id);
+    ServiceResponseDto getMyServiceById(Long id);
     ServiceResponseDto updateService(Long id, ServiceRequestDto request);
+    ServiceResponseDto toggleServiceStatus(Long id, Boolean status, Boolean availability);
     void deleteService(Long id);
+    void deleteService(Long id, String reason);
 }
