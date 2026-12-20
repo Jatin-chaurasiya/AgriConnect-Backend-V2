@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.NotificationDto;
+import Agri.AgriConnect.Dto.FarmerDto.NotificationDto;
 import Agri.AgriConnect.Enum.NotificationType;
 import org.springframework.data.domain.Page;
 

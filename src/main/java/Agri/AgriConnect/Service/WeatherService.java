@@ -1,8 +1,8 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.DailyForecast;
-import Agri.AgriConnect.Dto.HourlyForecast;
-import Agri.AgriConnect.Dto.WeatherResponse;
+import Agri.AgriConnect.Dto.FarmerDto.DailyForecast;
+import Agri.AgriConnect.Dto.FarmerDto.HourlyForecast;
+import Agri.AgriConnect.Dto.FarmerDto.WeatherResponse;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
@@ -74,15 +74,11 @@ public class WeatherService {
             throws RestClientException {
 
         try {
-            System.out.println("API KEY = " + apiKey);
             String currentUrl = buildUrl("weather", location);
-            System.out.println("CURRENT URL = " + currentUrl);
             String forecastUrl = buildUrl("forecast", location);
 
             String currentResponse =
                     restTemplate.getForObject(currentUrl, String.class);
-            System.out.println(currentResponse);
-
             String forecastResponse =
                     restTemplate.getForObject(forecastUrl, String.class);
 

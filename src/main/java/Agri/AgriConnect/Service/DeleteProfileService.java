@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.DeleteAccountRequestDto;
-import Agri.AgriConnect.Dto.DeleteAccountResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.DeleteAccountRequestDto;
+import Agri.AgriConnect.Dto.FarmerDto.DeleteAccountResponseDto;
 
 public interface DeleteProfileService {
 

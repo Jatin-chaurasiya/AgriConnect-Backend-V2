@@ -1,8 +1,8 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.ServiceProviderDashboardResponseDto;
-import Agri.AgriConnect.Dto.ServiceProviderProfileDto;
-import Agri.AgriConnect.Dto.ServiceProviderProfileUpdateDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderDashboardResponseDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderProfileDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderProfileUpdateDto;
 
 public interface ServiceProviderService {
 

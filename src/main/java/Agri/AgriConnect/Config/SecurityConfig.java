@@ -42,6 +42,7 @@ public class SecurityConfig {
                                                 // Public APIs
                                                 .requestMatchers("/auth/**").permitAll()
                                                 .requestMatchers("/weather/**").permitAll()
+                                                .requestMatchers("/api/location/**").permitAll()
                                                 .requestMatchers("/chat/**").permitAll()
                                                 .requestMatchers("/schemes/**").permitAll()
                                                 .requestMatchers("/api/crop/**").permitAll()

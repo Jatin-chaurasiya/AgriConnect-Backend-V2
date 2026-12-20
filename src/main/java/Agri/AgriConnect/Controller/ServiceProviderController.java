@@ -1,8 +1,8 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.ServiceProviderDashboardResponseDto;
-import Agri.AgriConnect.Dto.ServiceProviderProfileDto;
-import Agri.AgriConnect.Dto.ServiceProviderProfileUpdateDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderDashboardResponseDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderProfileDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderProfileUpdateDto;
 import Agri.AgriConnect.Service.ServiceProviderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

@@ -1,9 +1,9 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.AuthResponseDto;
-import Agri.AgriConnect.Dto.LoginRequestDto;
-import Agri.AgriConnect.Dto.MessageResponseDto;
-import Agri.AgriConnect.Dto.RegisterRequestDto;
+import Agri.AgriConnect.Dto.FarmerDto.AuthResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.LoginRequestDto;
+import Agri.AgriConnect.Dto.FarmerDto.MessageResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.RegisterRequestDto;
 import Agri.AgriConnect.Enum.Role;
 
 public interface AuthService {

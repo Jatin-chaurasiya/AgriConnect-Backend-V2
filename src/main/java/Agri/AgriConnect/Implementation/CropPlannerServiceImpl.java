@@ -1,10 +1,16 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.CropPlannerRequest;
-import Agri.AgriConnect.Dto.CropPlannerResponse;
-import Agri.AgriConnect.Dto.CropProfileDto;
-import Agri.AgriConnect.Dto.WeatherResponse;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerRequest;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerResponse;
+import Agri.AgriConnect.Dto.FarmerDto.CropProfileDto;
+import Agri.AgriConnect.Dto.FarmerDto.WeatherResponse;
+import Agri.AgriConnect.Entity.LgdDistrict;
+import Agri.AgriConnect.Entity.LgdState;
+import Agri.AgriConnect.Entity.LgdSubdistrict;
 import Agri.AgriConnect.Exception.CropPlannerException;
+import Agri.AgriConnect.Repository.LgdDistrictRepository;
+import Agri.AgriConnect.Repository.LgdStateRepository;
+import Agri.AgriConnect.Repository.LgdSubdistrictRepository;
 import Agri.AgriConnect.Service.CropPlannerService;
 import Agri.AgriConnect.Service.CropProfileService;
 import Agri.AgriConnect.Service.DistrictRainfallService;
@@ -34,21 +40,31 @@ public class CropPlannerServiceImpl implements CropPlannerService {
     private final CropProfileService cropProfileService;
     private final WeatherService weatherService;
     private final DistrictRainfallService districtRainfallService;
+    private final LgdStateRepository lgdStateRepository;
+    private final LgdDistrictRepository lgdDistrictRepository;
+    private final LgdSubdistrictRepository lgdSubdistrictRepository;
 
     public CropPlannerServiceImpl(
             GeminiService geminiService,
             CropProfileService cropProfileService,
             WeatherService weatherService,
-            DistrictRainfallService districtRainfallService) {
+            DistrictRainfallService districtRainfallService,
+            LgdStateRepository lgdStateRepository,
+            LgdDistrictRepository lgdDistrictRepository,
+            LgdSubdistrictRepository lgdSubdistrictRepository) {
         this.geminiService = geminiService;
         this.cropProfileService = cropProfileService;
         this.weatherService = weatherService;
         this.districtRainfallService = districtRainfallService;
+        this.lgdStateRepository = lgdStateRepository;
+        this.lgdDistrictRepository = lgdDistrictRepository;
+        this.lgdSubdistrictRepository = lgdSubdistrictRepository;
     }
 
     @Override
     public CropPlannerResponse generatePlanner(CropPlannerRequest request) {
         validateSelectedCropContext(request);
+        resolveFarmerLocation(request);
         resolveWeatherDetails(request);
 
         CropProfileDto profile = cropProfileService.getCropProfile(request.getSelectedCrop());
@@ -89,6 +105,48 @@ public class CropPlannerServiceImpl implements CropPlannerService {
                     farmer.getDistrict(),
                     farmer.getSeason());
             weather.setRainfall(rainfall);
+        }
+    }
+
+    private void resolveFarmerLocation(CropPlannerRequest request) {
+        CropPlannerRequest.FarmerDetails farmer = request.getFarmerDetails();
+
+        if (farmer.getStateCode() != null) {
+            LgdState state = lgdStateRepository.findByStateCode(farmer.getStateCode())
+                    .orElseThrow(() -> new CropPlannerException(
+                            HttpStatus.NOT_FOUND,
+                            "State not found for LGD stateCode: " + farmer.getStateCode()));
+            farmer.setState(state.getStateNameEnglish());
+        } else if (farmer.getState() == null || farmer.getState().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "State or stateCode is required");
+        }
+
+        if (farmer.getDistrictCode() != null) {
+            LgdDistrict district = lgdDistrictRepository.findByDistrictCode(farmer.getDistrictCode())
+                    .orElseThrow(() -> new CropPlannerException(
+                            HttpStatus.NOT_FOUND,
+                            "District not found for LGD districtCode: " + farmer.getDistrictCode()));
+            if (farmer.getStateCode() != null && !farmer.getStateCode().equals(district.getStateCode())) {
+                throw new CropPlannerException(
+                        HttpStatus.BAD_REQUEST,
+                        "District code " + farmer.getDistrictCode() + " does not belong to state code " + farmer.getStateCode());
+            }
+            farmer.setDistrict(district.getDistrictNameEnglish());
+        } else if (farmer.getDistrict() == null || farmer.getDistrict().isBlank()) {
+            throw new CropPlannerException(HttpStatus.BAD_REQUEST, "District or districtCode is required");
+        }
+
+        if (farmer.getSubdistrictCode() != null) {
+            LgdSubdistrict subdistrict = lgdSubdistrictRepository.findBySubdistrictCode(farmer.getSubdistrictCode())
+                    .orElseThrow(() -> new CropPlannerException(
+                            HttpStatus.NOT_FOUND,
+                            "Subdistrict not found for LGD subdistrictCode: " + farmer.getSubdistrictCode()));
+            if (farmer.getDistrictCode() != null && !farmer.getDistrictCode().equals(subdistrict.getDistrictCode())) {
+                throw new CropPlannerException(
+                        HttpStatus.BAD_REQUEST,
+                        "Subdistrict code " + farmer.getSubdistrictCode() + " does not belong to district code " + farmer.getDistrictCode());
+            }
+            farmer.setSubdistrict(subdistrict.getSubdistrictNameEnglish());
         }
     }
 

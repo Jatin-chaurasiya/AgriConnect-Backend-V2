@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.ServiceRequestDto;
-import Agri.AgriConnect.Dto.ServiceResponseDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceRequestDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceResponseDto;
 import org.springframework.data.domain.Page;
 
 public interface ServiceService {

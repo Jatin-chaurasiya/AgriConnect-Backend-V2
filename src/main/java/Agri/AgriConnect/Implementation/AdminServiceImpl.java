@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.*;
+import Agri.AgriConnect.Dto.AdminDto.*;
 import Agri.AgriConnect.Entity.Booking;
 import Agri.AgriConnect.Entity.ServiceEntity;
 import Agri.AgriConnect.Entity.tbl_profiles;

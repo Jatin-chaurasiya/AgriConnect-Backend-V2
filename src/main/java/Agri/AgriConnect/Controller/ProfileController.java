@@ -1,8 +1,8 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.BecomeProviderRequestDto;
-import Agri.AgriConnect.Dto.BecomeProviderResponseDto;
-import Agri.AgriConnect.Dto.ProfileDto;
+import Agri.AgriConnect.Dto.FarmerDto.BecomeProviderRequestDto;
+import Agri.AgriConnect.Dto.FarmerDto.BecomeProviderResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.ProfileDto;
 import Agri.AgriConnect.Service.ProfileService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.FarmerDashboardResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.FarmerDashboardResponseDto;
 import Agri.AgriConnect.Service.FarmerDashboardService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

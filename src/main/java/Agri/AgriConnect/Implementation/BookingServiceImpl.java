@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.*;
+import Agri.AgriConnect.Dto.FarmerDto.*;
 import Agri.AgriConnect.Entity.Booking;
 import Agri.AgriConnect.Entity.ServiceEntity;
 import Agri.AgriConnect.Entity.tbl_profiles;
@@ -25,7 +25,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import Agri.AgriConnect.Entity.tbl_provider_details;

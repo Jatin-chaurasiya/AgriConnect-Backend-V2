@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.ServiceResponseDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceResponseDto;
 import Agri.AgriConnect.Service.ServiceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

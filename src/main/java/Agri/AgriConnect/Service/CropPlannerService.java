@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.CropPlannerRequest;
-import Agri.AgriConnect.Dto.CropPlannerResponse;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerRequest;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerResponse;
 
 public interface CropPlannerService {
 

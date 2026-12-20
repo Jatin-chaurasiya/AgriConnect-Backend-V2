@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.CropProfileDto;
+import Agri.AgriConnect.Dto.FarmerDto.CropProfileDto;
 import Agri.AgriConnect.Exception.CropPlannerException;
 import Agri.AgriConnect.Service.CropProfileService;
 import jakarta.annotation.PostConstruct;

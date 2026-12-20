@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.CropPlannerResponse;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerResponse;
 import Agri.AgriConnect.Exception.CropPlannerException;
 import Agri.AgriConnect.Service.GeminiService;
 import com.fasterxml.jackson.core.JsonProcessingException;

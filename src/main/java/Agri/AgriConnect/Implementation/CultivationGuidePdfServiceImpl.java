@@ -1,10 +1,10 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.CalendarActivityResponseDto;
-import Agri.AgriConnect.Dto.CropPlannerResponseDto;
-import Agri.AgriConnect.Dto.DiseaseResponseDto;
-import Agri.AgriConnect.Dto.FertilizerResponseDto;
-import Agri.AgriConnect.Dto.IrrigationResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.CalendarActivityResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.DiseaseResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.FertilizerResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.IrrigationResponseDto;
 import Agri.AgriConnect.Service.CultivationGuidePdfService;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
@@ -12,10 +12,8 @@ import org.springframework.stereotype.Service;
 
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
-import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 
 @Service
 public class CultivationGuidePdfServiceImpl implements CultivationGuidePdfService {
@@ -31,6 +29,9 @@ public class CultivationGuidePdfServiceImpl implements CultivationGuidePdfServic
 
     @Override
     public byte[] generatePdf(CropPlannerResponseDto dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Crop planner data must not be null");
+        }
 
         try {
 
@@ -362,21 +363,6 @@ public class CultivationGuidePdfServiceImpl implements CultivationGuidePdfServic
     private String value(Object value){
 
         return value==null ? "-" : value.toString();
-
-    }
-
-    @SuppressWarnings("unused")
-    private String money(Double amount){
-
-        if(amount==null){
-            return "-";
-        }
-
-        NumberFormat format =
-                NumberFormat.getCurrencyInstance(
-                        Locale.of("en","IN"));
-
-        return format.format(amount);
 
     }
 

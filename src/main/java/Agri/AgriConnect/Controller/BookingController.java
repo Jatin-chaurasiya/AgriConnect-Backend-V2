@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.*;
+import Agri.AgriConnect.Dto.FarmerDto.*;
 import Agri.AgriConnect.Enum.BookingStatus;
 import Agri.AgriConnect.Service.BookingService;
 import lombok.RequiredArgsConstructor;

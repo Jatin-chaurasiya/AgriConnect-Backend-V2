@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.ChatRequestDTO;
-import Agri.AgriConnect.Dto.ChatResponseDTO;
+import Agri.AgriConnect.Dto.FarmerDto.ChatRequestDTO;
+import Agri.AgriConnect.Dto.FarmerDto.ChatResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;

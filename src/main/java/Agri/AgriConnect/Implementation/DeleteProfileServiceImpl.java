@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.DeleteAccountRequestDto;
-import Agri.AgriConnect.Dto.DeleteAccountResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.DeleteAccountRequestDto;
+import Agri.AgriConnect.Dto.FarmerDto.DeleteAccountResponseDto;
 import Agri.AgriConnect.Entity.tbl_profiles;
 import Agri.AgriConnect.Entity.tbl_provider_details;
 import Agri.AgriConnect.Enum.BookingStatus;

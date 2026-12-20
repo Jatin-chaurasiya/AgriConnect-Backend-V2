@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.BookingResponseDto;
-import Agri.AgriConnect.Dto.FarmerDashboardResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.BookingResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.FarmerDashboardResponseDto;
 import Agri.AgriConnect.Entity.Booking;
 import Agri.AgriConnect.Entity.tbl_profiles;
 import Agri.AgriConnect.Enum.BookingStatus;

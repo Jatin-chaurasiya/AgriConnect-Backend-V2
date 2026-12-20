@@ -1,9 +1,9 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.BookingResponseDto;
-import Agri.AgriConnect.Dto.ServiceProviderDashboardResponseDto;
-import Agri.AgriConnect.Dto.ServiceProviderProfileDto;
-import Agri.AgriConnect.Dto.ServiceProviderProfileUpdateDto;
+import Agri.AgriConnect.Dto.FarmerDto.BookingResponseDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderDashboardResponseDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderProfileDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceProviderProfileUpdateDto;
 import Agri.AgriConnect.Entity.Booking;
 import Agri.AgriConnect.Entity.tbl_profiles;
 import Agri.AgriConnect.Entity.tbl_provider_details;

@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.FarmerDashboardResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.FarmerDashboardResponseDto;
 
 public interface FarmerDashboardService {
 

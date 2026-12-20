@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.CropPlannerResponse;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerResponse;
 
 public interface GeminiService {
 

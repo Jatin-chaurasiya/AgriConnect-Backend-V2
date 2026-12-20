@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Exception;
 
-import Agri.AgriConnect.Dto.MessageResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.MessageResponseDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;

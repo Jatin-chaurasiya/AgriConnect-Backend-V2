@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.CropPlannerRequest;
-import Agri.AgriConnect.Dto.CropPlannerResponse;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerRequest;
+import Agri.AgriConnect.Dto.FarmerDto.CropPlannerResponse;
 import Agri.AgriConnect.Service.CropPlannerService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;

@@ -1,8 +1,8 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.CropRecommendationRequest;
-import Agri.AgriConnect.Dto.CropRecommendationResponse;
-import Agri.AgriConnect.Dto.WeatherResponse;
+import Agri.AgriConnect.Dto.FarmerDto.CropRecommendationRequest;
+import Agri.AgriConnect.Dto.FarmerDto.CropRecommendationResponse;
+import Agri.AgriConnect.Dto.FarmerDto.WeatherResponse;
 import Agri.AgriConnect.Service.CropRecommendationService;
 import Agri.AgriConnect.Service.DistrictRainfallService;
 import Agri.AgriConnect.Service.WeatherService;

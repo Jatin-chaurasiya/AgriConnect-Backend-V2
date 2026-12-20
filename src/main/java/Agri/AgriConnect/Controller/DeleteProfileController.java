@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.DeleteAccountRequestDto;
-import Agri.AgriConnect.Dto.DeleteAccountResponseDto;
+import Agri.AgriConnect.Dto.FarmerDto.DeleteAccountRequestDto;
+import Agri.AgriConnect.Dto.FarmerDto.DeleteAccountResponseDto;
 import Agri.AgriConnect.Service.DeleteProfileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

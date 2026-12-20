@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Service;
 
 
-import Agri.AgriConnect.Dto.ProfileDto;
+import Agri.AgriConnect.Dto.FarmerDto.ProfileDto;
 import Agri.AgriConnect.Entity.tbl_profiles;
 import Agri.AgriConnect.Enum.Role;
 import Agri.AgriConnect.Implementation.ProfileServiceImpl;

@@ -1,7 +1,7 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.ServiceRequestDto;
-import Agri.AgriConnect.Dto.ServiceResponseDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceRequestDto;
+import Agri.AgriConnect.Dto.ServiceProviderDto.ServiceResponseDto;
 import Agri.AgriConnect.Entity.ServiceEntity;
 import Agri.AgriConnect.Entity.tbl_profiles;
 import Agri.AgriConnect.Entity.tbl_provider_details;

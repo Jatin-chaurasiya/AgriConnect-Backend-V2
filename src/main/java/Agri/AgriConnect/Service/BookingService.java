@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Service;
 
-import Agri.AgriConnect.Dto.*;
+import Agri.AgriConnect.Dto.FarmerDto.*;
 import Agri.AgriConnect.Enum.BookingStatus;
 import org.springframework.data.domain.Page;
 

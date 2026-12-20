@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.NotificationDto;
+import Agri.AgriConnect.Dto.FarmerDto.NotificationDto;
 import Agri.AgriConnect.Service.NotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

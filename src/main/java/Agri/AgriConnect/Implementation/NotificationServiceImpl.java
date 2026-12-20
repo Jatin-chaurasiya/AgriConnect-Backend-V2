@@ -1,6 +1,6 @@
 package Agri.AgriConnect.Implementation;
 
-import Agri.AgriConnect.Dto.NotificationDto;
+import Agri.AgriConnect.Dto.FarmerDto.NotificationDto;
 import Agri.AgriConnect.Entity.Notification;
 import Agri.AgriConnect.Entity.tbl_profiles;
 import Agri.AgriConnect.Enum.NotificationType;

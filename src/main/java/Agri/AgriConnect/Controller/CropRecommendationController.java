@@ -1,8 +1,8 @@
 package Agri.AgriConnect.Controller;
 
-import Agri.AgriConnect.Dto.CropRecommendationRequest;
-import Agri.AgriConnect.Dto.CropRecommendationResponse;
-import Agri.AgriConnect.Dto.CropRequestDTO;
+import Agri.AgriConnect.Dto.FarmerDto.CropRecommendationRequest;
+import Agri.AgriConnect.Dto.FarmerDto.CropRecommendationResponse;
+import Agri.AgriConnect.Dto.FarmerDto.CropRequestDTO;
 import Agri.AgriConnect.Service.CropRecommendationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
